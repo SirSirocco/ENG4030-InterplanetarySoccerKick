@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cepfcuyuvynt8"]
+
+[ext_resource type="Script" uid="uid://bh03vr4qxkqte" path="res://Scripts/CameraController.cs" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://ddfgmn8d5a4qx" path="res://Scripts/BallKick.cs" id="1_ig7tw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_q28fh"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+ambient_light_source = 3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0sqbk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(0.22352941, 0.53333336, 0.26666668, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_q28fh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q28fh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.2817978, 0.70843405, 0.18025675, 1)
+
+[node name="Main" type="Node3D" unique_id=1121938766]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1549471520]
+environment = SubResource("Environment_q28fh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=569194484]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+light_energy = 2.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=362422443]
+transform = Transform3D(1, 0, 0, 0, 0.90248454, 0.43072227, 0, -0.43072227, 0.90248454, -0.014401317, 1.7845109, 6.2257805)
+current = true
+script = ExtResource("1_0xm2m")
+
+[node name="Field" type="MeshInstance3D" parent="." unique_id=2116622232]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 20, 0, 0, 4.87996)
+mesh = SubResource("PlaneMesh_0sqbk")
+surface_material_override/0 = SubResource("StandardMaterial3D_ig7tw")
+
+[node name="Ball" type="MeshInstance3D" parent="." unique_id=759800122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 5)
+mesh = SubResource("SphereMesh_q28fh")
+surface_material_override/0 = SubResource("StandardMaterial3D_0xm2m")
+script = ExtResource("1_ig7tw")
+
+[node name="LeftBar" type="MeshInstance3D" parent="." unique_id=1107111780]
+transform = Transform3D(0.15, 0, 0, 0, 2.5, 0, 0, 0, 0.15, -3.5, 1.25, -8)
+mesh = SubResource("BoxMesh_q28fh")
+
+[node name="HighBar" type="MeshInstance3D" parent="." unique_id=1986251524]
+transform = Transform3D(7.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 2.5, -8)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="RightBar" type="MeshInstance3D" parent="." unique_id=2118008225]
+transform = Transform3D(0.15, 0, 0, 0, 2.5, 0, 0, 0, 0.15, 3.5, 1.25, -8)
+mesh = SubResource("BoxMesh_0xm2m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=802702582]
+
+[node name="ChargeBar" type="ProgressBar" parent="CanvasLayer" unique_id=930931863]
+custom_minimum_size = Vector2(300, 24)
+offset_right = 4.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_0xm2m")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h2yge")
+show_percentage = false
+
+[node name="TrajectoryLine" type="MeshInstance3D" parent="." unique_id=60667058]
