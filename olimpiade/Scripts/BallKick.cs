@@ -1,7 +1,5 @@
-
 using Godot;
 using System;
-using System.Collections.Generic;
 
 public partial class BallKick : MeshInstance3D
 {
@@ -26,13 +24,7 @@ public partial class BallKick : MeshInstance3D
 	private MeshInstance3D RightBar;
 	private MeshInstance3D HighBar;
 	
-	private MeshInstance3D TrajectoryLine;
-	private ImmediateMesh TrajectoryMesh;
-	private StandardMaterial3D TrajectoryMaterial;
-	
-	private List<Vector3> TrajectoryPoints = new List<Vector3>();
-	
-	private const float MinPointDistance = 0.05f;
+	private TrajectoryRenderer trajectoryRenderer;
 
 	private const float BallRadius = 0.5f;
 	private const float BounceFactor = 0.65f;
@@ -56,17 +48,10 @@ public partial class BallKick : MeshInstance3D
 		RightBar = GetNode<MeshInstance3D>("../RightBar");
 		HighBar = GetNode<MeshInstance3D>("../HighBar");
 		
-		TrajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
+		MeshInstance3D trajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
+
+		trajectoryRenderer = new TrajectoryRenderer(trajectoryLine);
 		
-		TrajectoryMesh  = new ImmediateMesh();
-		
-		TrajectoryMaterial = new StandardMaterial3D();
-		
-		TrajectoryMaterial.ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded;
-		
-		TrajectoryMaterial.AlbedoColor = new Color(1.0f, 0.45f, 0);
-		
-		TrajectoryLine.Mesh = TrajectoryMesh;
 	}
 
 	public override void _Process(double delta)
@@ -127,17 +112,8 @@ public partial class BallKick : MeshInstance3D
 		// Movimento
 		GlobalPosition += velocity * dt;
 		
-		// Registrar posição da bola
-		if (
-			TrajectoryPoints.Count == 0 ||
-			GlobalPosition.DistanceTo(
-				TrajectoryPoints[TrajectoryPoints.Count - 1]
-			) >= MinPointDistance
-		)
-		{
-			TrajectoryPoints.Add(GlobalPosition);
-			UpdateTrajectory();
-		}
+		// Adicionar ponto para trajetória desenhada
+		trajectoryRenderer.AddPoint(GlobalPosition);
 
 		// Verificar colisão com as traves
 		CheckGoalCollision();
@@ -206,10 +182,8 @@ public partial class BallKick : MeshInstance3D
 		
 		BounceCount = 0;
 		
-		TrajectoryPoints.Clear();
-		TrajectoryMesh.ClearSurfaces();
-
-		TrajectoryPoints.Add(GlobalPosition);
+		trajectoryRenderer.Clear();
+		trajectoryRenderer.AddPoint(GlobalPosition);
 		
 		isMoving = true;
 
@@ -304,31 +278,7 @@ public partial class BallKick : MeshInstance3D
 		
 		BounceCount = 0;
 		
-		TrajectoryPoints.Clear();
-		TrajectoryMesh.ClearSurfaces();
+		trajectoryRenderer.Clear();
 	}
 	
-	private void UpdateTrajectory()
-	{
-	TrajectoryMesh.ClearSurfaces();
-
-	if (TrajectoryPoints.Count < 2)
-		return;
-
-	TrajectoryMesh.SurfaceBegin(
-		Mesh.PrimitiveType.LineStrip,
-		TrajectoryMaterial
-	);
-
-	foreach (Vector3 point in TrajectoryPoints)
-	{
-		// Converter posição global para local
-		Vector3 localPoint =
-			TrajectoryLine.ToLocal(point);
-
-		TrajectoryMesh.SurfaceAddVertex(localPoint);
-	}
-
-	TrajectoryMesh.SurfaceEnd();
-	}
 }

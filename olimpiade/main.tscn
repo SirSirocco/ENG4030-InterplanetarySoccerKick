@@ -40,11 +40,11 @@ bg_color = Color(0.2817978, 0.70843405, 0.18025675, 1)
 environment = SubResource("Environment_q28fh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=569194484]
-transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.7071068, -0.5, -0.61237246, 0.61237246, -0.001322031, -0.018507719, 0.012243271)
 light_energy = 2.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=362422443]
-transform = Transform3D(1, 0, 0, 0, 0.90248454, 0.43072227, 0, -0.43072227, 0.90248454, -0.014401317, 1.7845109, 6.2257805)
+transform = Transform3D(1, 0, 0, 0, 0.90248454, 0.43072227, 0, -0.43072227, 0.90248454, -0.014401317, 2.106249, 6.3115025)
 current = true
 script = ExtResource("1_0xm2m")
 
