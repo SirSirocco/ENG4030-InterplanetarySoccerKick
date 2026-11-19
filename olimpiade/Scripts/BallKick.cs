@@ -23,6 +23,7 @@ public partial class BallKick : MeshInstance3D
 	private ProgressBar ChargeBar;
 
 	private CollisionHandler collisionHandler;
+	private GroundCollisionHandler groundCollisionHandler;
 	
 	private TrajectoryRenderer trajectoryRenderer;
 
@@ -37,6 +38,7 @@ public partial class BallKick : MeshInstance3D
 	{
 		physicsSettings = new PhysicsSettings();
 		ballPhysics = new BallPhysics(physicsSettings);
+		groundCollisionHandler = new GroundCollisionHandler(physicsSettings);
 		
 		startPosition = GlobalPosition;
 
@@ -140,37 +142,20 @@ public partial class BallKick : MeshInstance3D
 		GlobalPosition = ballPosition;
 
 		// Verificar chão
-		
-		if (GlobalPosition.Y <= startPosition.Y)
+		ballPosition = GlobalPosition;
+
+		bool shouldStop = groundCollisionHandler.HandleGroundCollision(
+			ref ballPosition,
+			ref velocity,
+			startPosition.Y
+		);
+
+		GlobalPosition = ballPosition;
+
+		if (shouldStop)
 		{
-			GlobalPosition = new Vector3(
-				GlobalPosition.X,
-				startPosition.Y,
-				GlobalPosition.Z
-			);
-
-			if (BounceCount < MaxBounces)
-			{
-				// Contabiliza o quique
-				BounceCount++;
-
-				// Inverte a velocidade vertical
-				velocity.Y = Mathf.Abs(velocity.Y)
-							 * GroundBounceFactor;
-
-				// Perde um pouco de velocidade horizontal
-				velocity.X *= 0.80f;
-				velocity.Z *= 0.80f;
-
-				GD.Print("Quicou! Total: ", BounceCount);
-			}
-			else
-			{
-				// Para depois de três quiques
-				velocity = Vector3.Zero;
-				isMoving = false;
-			}
-}
+			isMoving = false;
+		}
 
 	}
 
@@ -207,6 +192,8 @@ public partial class BallKick : MeshInstance3D
 		trajectoryRenderer.AddPoint(GlobalPosition);
 		
 		isMoving = true;
+		
+		groundCollisionHandler.Reset();
 
 		GD.Print(
 			"Chutou! Velocidade: ",
@@ -231,6 +218,8 @@ public partial class BallKick : MeshInstance3D
 		BounceCount = 0;
 		
 		trajectoryRenderer.Clear();
+		
+		groundCollisionHandler.Reset();
 	}
 	
 }
