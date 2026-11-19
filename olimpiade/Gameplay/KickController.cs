@@ -11,7 +11,7 @@ public class KickController
 
 	public KickController(float chargeTime)
 	{
-		maxChargeTime = chargeTime;
+		maxChargeTime = Mathf.Max(chargeTime, 0.001f);
 	}
 
 	public Vector3 CalculateKickVelocity(
@@ -19,7 +19,11 @@ public class KickController
 		Vector3 direction,
 		out float speed)
 	{
-		float power = chargeTime / maxChargeTime;
+		float power = Mathf.Clamp(
+			chargeTime / maxChargeTime,
+			0.0f,
+			1.0f
+		);
 
 		speed = Mathf.Lerp(
 			MinSpeed,

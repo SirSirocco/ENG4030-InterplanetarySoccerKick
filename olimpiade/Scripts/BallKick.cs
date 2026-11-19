@@ -22,6 +22,11 @@ public partial class BallKick : MeshInstance3D
 	private TrajectoryRenderer trajectoryRenderer;
 	
 	private KickController kickController;
+	
+	public void SetGravity(float gravity)
+	{
+		physicsSettings.Gravity = gravity;
+	}
 
 	public override void _Ready()
 	{
