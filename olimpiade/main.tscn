@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bh03vr4qxkqte" path="res://Scripts/CameraController.cs" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://ddfgmn8d5a4qx" path="res://Scripts/BallKick.cs" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://d2cfi6u11y1of" path="res://UI/GravitySliderController.cs" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://0y6miftnm5vl" path="res://UI/AirResistanceUIController.cs" id="4_1bvp3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 
@@ -40,11 +42,11 @@ bg_color = Color(0.2817978, 0.70843405, 0.18025675, 1)
 environment = SubResource("Environment_q28fh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=569194484]
-transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.7071068, -0.5, -0.61237246, 0.61237246, -0.001322031, -0.018507719, 0.012243271)
 light_energy = 2.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=362422443]
-transform = Transform3D(1, 0, 0, 0, 0.90248454, 0.43072227, 0, -0.43072227, 0.90248454, -0.014401317, 1.7845109, 6.2257805)
+transform = Transform3D(1, 0, 0, 0, 0.90248454, 0.43072227, 0, -0.43072227, 0.90248454, -0.014401317, 2.106249, 6.3115025)
 current = true
 script = ExtResource("1_0xm2m")
 
@@ -75,10 +77,60 @@ mesh = SubResource("BoxMesh_0xm2m")
 
 [node name="ChargeBar" type="ProgressBar" parent="CanvasLayer" unique_id=930931863]
 custom_minimum_size = Vector2(300, 24)
-offset_right = 4.0
-offset_bottom = 27.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -27.0
+grow_horizontal = 0
+grow_vertical = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_0xm2m")
 theme_override_styles/fill = SubResource("StyleBoxFlat_h2yge")
 show_percentage = false
+
+[node name="GravityPanel" type="PanelContainer" parent="CanvasLayer" unique_id=256357368]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_h2yge")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GravityPanel" unique_id=1756860548]
+layout_mode = 2
+
+[node name="GravityLabel" type="Label" parent="CanvasLayer/GravityPanel/VBoxContainer" unique_id=1368843284]
+layout_mode = 2
+
+[node name="GravitySlider" type="HSlider" parent="CanvasLayer/GravityPanel/VBoxContainer" unique_id=372041404]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+max_value = 30.0
+step = 0.1
+value = 9.8
+
+[node name="AirResistancePanel" type="PanelContainer" parent="CanvasLayer" unique_id=1581668850]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 78.0
+grow_horizontal = 0
+script = ExtResource("4_1bvp3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/AirResistancePanel" unique_id=1084877443]
+layout_mode = 2
+
+[node name="AirResistanceCheckBox" type="CheckBox" parent="CanvasLayer/AirResistancePanel/VBoxContainer" unique_id=1368082773]
+layout_mode = 2
+text = "Resistência do ar"
+
+[node name="AirResistanceLabel" type="Label" parent="CanvasLayer/AirResistancePanel/VBoxContainer" unique_id=559343602]
+layout_mode = 2
+
+[node name="AirResistanceSlider" type="HSlider" parent="CanvasLayer/AirResistancePanel/VBoxContainer" unique_id=2083561960]
+layout_mode = 2
+max_value = 3.0
+step = 0.05
+value = 1.0
 
 [node name="TrajectoryLine" type="MeshInstance3D" parent="." unique_id=60667058]
