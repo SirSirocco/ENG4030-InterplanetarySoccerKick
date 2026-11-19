@@ -19,18 +19,34 @@ public partial class BallKick : MeshInstance3D
 	private CollisionHandler collisionHandler;
 	private GroundCollisionHandler groundCollisionHandler;
 	
+	private AirResistanceModel airResistanceModel;
+	
 	private TrajectoryRenderer trajectoryRenderer;
 	
 	private KickController kickController;
 	
+	// Modifica a gravidade, seguindo o slider(padrão: 9.8)
 	public void SetGravity(float gravity)
 	{
 		physicsSettings.Gravity = gravity;
+	}
+	
+	// Habilita/Desabilita resistência do ar(protótipo)
+	public void SetAirResistanceEnabled(bool enabled)
+	{
+		physicsSettings.AirResistanceEnabled = enabled;
+	}
+	
+	// Modifica a resistência do ar, seguindo o slider(padrão: 1.0)
+	public void SetAirResistanceIntensity(float intensity)
+	{
+		physicsSettings.AirResistanceIntensity = intensity;
 	}
 
 	public override void _Ready()
 	{
 		physicsSettings = new PhysicsSettings();
+		airResistanceModel = new AirResistanceModel(physicsSettings);
 		ballPhysics = new BallPhysics(physicsSettings);
 		groundCollisionHandler = new GroundCollisionHandler(physicsSettings);
 		
@@ -68,6 +84,8 @@ public partial class BallKick : MeshInstance3D
 		if (isCharging)
 		{
 			ChargeTime += (float)delta;
+			// Limita o valor da carga entre 0 e MaxChargeTime
+			// Nesse caso MaxChargeTime = 2.0f
 			ChargeTime = Mathf.Min(ChargeTime, MaxChargeTime);
 
 			double Percentage =
@@ -117,6 +135,9 @@ public partial class BallKick : MeshInstance3D
 
 		// Aplicar gravidade
 		ballPhysics.ApplyGravity(ref velocity, dt);
+		
+		// Aplicar resistência do ar(caso habilitado)
+		airResistanceModel.ApplyResistance(ref velocity, dt);
 
 		// Atualizar posição
 		GlobalPosition = ballPhysics.CalculateNewPosition(

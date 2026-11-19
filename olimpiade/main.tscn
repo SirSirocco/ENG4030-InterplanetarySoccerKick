@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bh03vr4qxkqte" path="res://Scripts/CameraController.cs" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://ddfgmn8d5a4qx" path="res://Scripts/BallKick.cs" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://d2cfi6u11y1of" path="res://UI/GravitySliderController.cs" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://0y6miftnm5vl" path="res://UI/AirResistanceUIController.cs" id="4_1bvp3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 
@@ -106,5 +107,30 @@ layout_mode = 2
 max_value = 30.0
 step = 0.1
 value = 9.8
+
+[node name="AirResistancePanel" type="PanelContainer" parent="CanvasLayer" unique_id=1581668850]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 78.0
+grow_horizontal = 0
+script = ExtResource("4_1bvp3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/AirResistancePanel" unique_id=1084877443]
+layout_mode = 2
+
+[node name="AirResistanceCheckBox" type="CheckBox" parent="CanvasLayer/AirResistancePanel/VBoxContainer" unique_id=1368082773]
+layout_mode = 2
+text = "Resistência do ar"
+
+[node name="AirResistanceLabel" type="Label" parent="CanvasLayer/AirResistancePanel/VBoxContainer" unique_id=559343602]
+layout_mode = 2
+
+[node name="AirResistanceSlider" type="HSlider" parent="CanvasLayer/AirResistancePanel/VBoxContainer" unique_id=2083561960]
+layout_mode = 2
+max_value = 3.0
+step = 0.05
+value = 1.0
 
 [node name="TrajectoryLine" type="MeshInstance3D" parent="." unique_id=60667058]
