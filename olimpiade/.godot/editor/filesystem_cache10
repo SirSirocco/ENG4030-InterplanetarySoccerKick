@@ -1,9 +1,0 @@
-78098b89c88a74ebe8c20117b8754620
-::res://::1795056569
-icon.svg::CompressedTexture2D::7988152077919518464::1794848129::1795056570::1::::<><><>0<>0<>e597040921d0fc90ebcf0ab8f0cffe50<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-main.tscn::PackedScene::5084870653280909803::1794848129::0::1::::<><><>0<>0<><>::uid://bh03vr4qxkqte::::res://Scripts/CameraController.cs<>uid://ddfgmn8d5a4qx::::res://Scripts/BallKick.cs
-::res://Scenes/::1794848129
-main.tscn::PackedScene::3166866000845329051::1794848129::0::1::::<><><>0<>0<><>::
-::res://Scripts/::1794848129
-BallKick.cs::CSharpScript::7380536936205684779::1794848129::0::1::::<><><>0<>0<><>::
-CameraController.cs::CSharpScript::2931090548934681162::1794848129::0::1::::<><><>0<>0<><>::

@@ -18,3 +18,11 @@ obj/
 # Exports
 /build/
 /export/
+
+# Godot - em qualquer nível do projeto
+**/.godot/
+
+# C# / .NET
+**/bin/
+**/obj/
+**/.mono/
