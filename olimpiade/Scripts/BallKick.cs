@@ -1,5 +1,4 @@
 using Godot;
-using System;
 
 public partial class BallKick : MeshInstance3D
 {
@@ -27,13 +26,6 @@ public partial class BallKick : MeshInstance3D
 	
 	private TrajectoryRenderer trajectoryRenderer;
 
-	private const float BallRadius = 0.5f;
-	private const float BounceFactor = 0.65f;
-	
-	private int BounceCount = 0;
-	private const int MaxBounces = 3;
-	private const float GroundBounceFactor = 0.60f;
-
 	public override void _Ready()
 	{
 		physicsSettings = new PhysicsSettings();
@@ -58,7 +50,8 @@ public partial class BallKick : MeshInstance3D
 		collisionHandler = new CollisionHandler(
 			leftBar,
 			rightBar,
-			highBar
+			highBar,
+			physicsSettings
 		);
 		
 		MeshInstance3D trajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
@@ -186,8 +179,6 @@ public partial class BallKick : MeshInstance3D
 			direction * speed * Mathf.Cos(angleRad) +
 			Vector3.Up * speed * Mathf.Sin(angleRad);
 		
-		BounceCount = 0;
-		
 		trajectoryRenderer.Clear();
 		trajectoryRenderer.AddPoint(GlobalPosition);
 		
@@ -214,8 +205,6 @@ public partial class BallKick : MeshInstance3D
 
 		ChargeBar.Value = 0;
 		ChargeBar.Visible = false;
-		
-		BounceCount = 0;
 		
 		trajectoryRenderer.Clear();
 		

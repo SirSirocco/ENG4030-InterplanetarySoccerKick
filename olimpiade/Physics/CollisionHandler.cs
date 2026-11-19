@@ -5,19 +5,23 @@ public class CollisionHandler
 	private MeshInstance3D leftBar;
 	private MeshInstance3D rightBar;
 	private MeshInstance3D highBar;
+	
+	private readonly PhysicsSettings settings;
 
 	private const float BallRadius = 0.5f;
-	private const float BounceFactor = 0.65f;
 
 	public CollisionHandler(
 		MeshInstance3D left,
 		MeshInstance3D right,
-		MeshInstance3D high)
-	{
+		MeshInstance3D high,
+		PhysicsSettings physicsSettings)
+		{
 		leftBar = left;
 		rightBar = right;
 		highBar = high;
-	}
+
+		settings = physicsSettings;
+		}
 
 	public void CheckGoalCollision(
 		ref Vector3 ballPosition,
@@ -84,7 +88,7 @@ public class CollisionHandler
 		if (impactSpeed < 0)
 		{
 			velocity -= 2f * impactSpeed * normal;
-			velocity *= BounceFactor;
+			velocity *= settings.GoalBounceFactor;
 		}
 
 		float distance = difference.Length();
