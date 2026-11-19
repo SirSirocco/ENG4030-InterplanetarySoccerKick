@@ -1,0 +1,20 @@
+
+# Godot
+.godot/
+
+# C# / .NET
+.mono/
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# IDEs
+.idea/
+
+# Exports
+/build/
+/export/
