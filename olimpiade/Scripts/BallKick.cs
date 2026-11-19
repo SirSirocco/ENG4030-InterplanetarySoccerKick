@@ -5,13 +5,15 @@ public partial class BallKick : MeshInstance3D
 {
 	private Vector3 startPosition;
 	private Vector3 velocity;
+	
+	private PhysicsSettings physicsSettings;
+	private BallPhysics ballPhysics;
 
 	private bool isMoving = false;
 	private bool isCharging = false;
 
 	private float ChargeTime = 0f;
-
-	private const float Gravity = 9.81f;
+	
 	private const float Angle = 25.0f;
 
 	private const float MinSpeed = 8.0f;
@@ -33,6 +35,9 @@ public partial class BallKick : MeshInstance3D
 
 	public override void _Ready()
 	{
+		physicsSettings = new PhysicsSettings();
+		ballPhysics = new BallPhysics(physicsSettings);
+		
 		startPosition = GlobalPosition;
 
 		ChargeBar = GetNode<ProgressBar>(
@@ -57,7 +62,6 @@ public partial class BallKick : MeshInstance3D
 		MeshInstance3D trajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
 
 		trajectoryRenderer = new TrajectoryRenderer(trajectoryLine);
-		
 	}
 
 	public override void _Process(double delta)
@@ -112,11 +116,15 @@ public partial class BallKick : MeshInstance3D
 
 		float dt = (float)delta;
 
-		// Gravidade
-		velocity.Y -= Gravity * dt;
+		// Aplicar gravidade
+		ballPhysics.ApplyGravity(ref velocity, dt);
 
-		// Movimento
-		GlobalPosition += velocity * dt;
+		// Atualizar posição
+		GlobalPosition = ballPhysics.CalculateNewPosition(
+			GlobalPosition,
+			velocity,
+			dt
+		);
 		
 		// Adicionar ponto para trajetória desenhada
 		trajectoryRenderer.AddPoint(GlobalPosition);
