@@ -12,11 +12,6 @@ public partial class BallKick : MeshInstance3D
 	private bool isCharging = false;
 
 	private float ChargeTime = 0f;
-	
-	private const float Angle = 25.0f;
-
-	private const float MinSpeed = 8.0f;
-	private const float MaxSpeed = 25.0f;
 	private const float MaxChargeTime = 2.0f;
 
 	private ProgressBar ChargeBar;
@@ -25,6 +20,8 @@ public partial class BallKick : MeshInstance3D
 	private GroundCollisionHandler groundCollisionHandler;
 	
 	private TrajectoryRenderer trajectoryRenderer;
+	
+	private KickController kickController;
 
 	public override void _Ready()
 	{
@@ -53,6 +50,8 @@ public partial class BallKick : MeshInstance3D
 			highBar,
 			physicsSettings
 		);
+		
+		kickController = new KickController(MaxChargeTime);
 		
 		MeshInstance3D trajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
 
@@ -152,46 +151,37 @@ public partial class BallKick : MeshInstance3D
 
 	}
 
+	
 	private void StartKick()
 	{
-		float power = ChargeTime / MaxChargeTime;
-
-		float speed = Mathf.Lerp(
-			MinSpeed,
-			MaxSpeed,
-			power
-		);
-
-		// Direção da câmera
 		Camera3D camera = GetViewport().GetCamera3D();
 
 		Vector3 direction = camera != null
 			? -camera.GlobalBasis.Z
 			: new Vector3(0, 0, -1);
 
-		direction.Y = 0;
-		direction = direction.Normalized();
+		float speed;
 
-		// Velocidade inicial
-		float angleRad = Mathf.DegToRad(Angle);
+		velocity = kickController.CalculateKickVelocity(
+			ChargeTime,
+			direction,
+			out speed
+		);
 
-		velocity =
-			direction * speed * Mathf.Cos(angleRad) +
-			Vector3.Up * speed * Mathf.Sin(angleRad);
-		
 		trajectoryRenderer.Clear();
 		trajectoryRenderer.AddPoint(GlobalPosition);
-		
+
 		isMoving = true;
-		
+
 		groundCollisionHandler.Reset();
 
 		GD.Print(
 			"Chutou! Velocidade: ",
 			speed.ToString("F1"),
-            " m/s"
+	        " m/s"
 		);
 	}
+
 
 	// Reiniciar bola
 	private void ResetBall()
