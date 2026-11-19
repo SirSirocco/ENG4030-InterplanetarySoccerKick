@@ -20,9 +20,7 @@ public partial class BallKick : MeshInstance3D
 
 	private ProgressBar ChargeBar;
 
-	private MeshInstance3D LeftBar;
-	private MeshInstance3D RightBar;
-	private MeshInstance3D HighBar;
+	private CollisionHandler collisionHandler;
 	
 	private TrajectoryRenderer trajectoryRenderer;
 
@@ -44,9 +42,17 @@ public partial class BallKick : MeshInstance3D
 		ChargeBar.Value = 0;
 		ChargeBar.Visible = false;
 
-		LeftBar = GetNode<MeshInstance3D>("../LeftBar");
-		RightBar = GetNode<MeshInstance3D>("../RightBar");
-		HighBar = GetNode<MeshInstance3D>("../HighBar");
+		MeshInstance3D leftBar = GetNode<MeshInstance3D>("../LeftBar");
+
+		MeshInstance3D rightBar = GetNode<MeshInstance3D>("../RightBar");
+
+		MeshInstance3D highBar = GetNode<MeshInstance3D>("../HighBar");
+
+		collisionHandler = new CollisionHandler(
+			leftBar,
+			rightBar,
+			highBar
+		);
 		
 		MeshInstance3D trajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
 
@@ -116,7 +122,14 @@ public partial class BallKick : MeshInstance3D
 		trajectoryRenderer.AddPoint(GlobalPosition);
 
 		// Verificar colisão com as traves
-		CheckGoalCollision();
+		Vector3 ballPosition = GlobalPosition;
+
+		collisionHandler.CheckGoalCollision(
+			ref ballPosition,
+			ref velocity
+		);
+
+		GlobalPosition = ballPosition;
 
 		// Verificar chão
 		
@@ -192,75 +205,6 @@ public partial class BallKick : MeshInstance3D
 			speed.ToString("F1"),
             " m/s"
 		);
-	}
-
-	// Verifica as três partes do gol
-	private void CheckGoalCollision()
-	{
-		CheckBoxCollision(
-			LeftBar.GlobalPosition,
-			new Vector3(0.075f, 1.25f, 0.075f)
-		);
-
-		CheckBoxCollision(
-			RightBar.GlobalPosition,
-			new Vector3(0.075f, 1.25f, 0.075f)
-		);
-
-		CheckBoxCollision(
-			HighBar.GlobalPosition,
-			new Vector3(3.575f, 0.075f, 0.075f)
-		);
-	}
-
-	// Detecta colisão entre esfera e caixa
-	private void CheckBoxCollision(
-		Vector3 boxCenter,
-		Vector3 halfSize)
-	{
-		Vector3 closestPoint = new Vector3(
-			Mathf.Clamp(
-				GlobalPosition.X,
-				boxCenter.X - halfSize.X,
-				boxCenter.X + halfSize.X
-			),
-			Mathf.Clamp(
-				GlobalPosition.Y,
-				boxCenter.Y - halfSize.Y,
-				boxCenter.Y + halfSize.Y
-			),
-			Mathf.Clamp(
-				GlobalPosition.Z,
-				boxCenter.Z - halfSize.Z,
-				boxCenter.Z + halfSize.Z
-			)
-		);
-
-		Vector3 difference = GlobalPosition - closestPoint;
-
-		if (difference.LengthSquared() >=
-			BallRadius * BallRadius)
-			return;
-
-		// Normal da colisão
-		Vector3 normal = difference.LengthSquared() > 0.0001f
-			? difference.Normalized()
-			: -velocity.Normalized();
-
-		// Refletir velocidade
-		float impactSpeed = velocity.Dot(normal);
-
-		if (impactSpeed < 0)
-		{
-			velocity -= 2f * impactSpeed * normal;
-			velocity *= BounceFactor;
-		}
-
-		// Evitar que a bola fique presa na trave
-		float distance = difference.Length();
-		float penetration = BallRadius - distance;
-
-		GlobalPosition += normal * (penetration + 0.01f);
 	}
 
 	// Reiniciar bola
