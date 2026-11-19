@@ -23,6 +23,8 @@ public partial class AirResistanceUIController : PanelContainer
 		);
 
 		ball = GetNode<BallKick>("../../Ball");
+		
+		resistanceCheckBox.FocusMode = Control.FocusModeEnum.None;
 
 		resistanceCheckBox.Toggled += OnResistanceToggled;
 		resistanceSlider.ValueChanged += OnIntensityChanged;
