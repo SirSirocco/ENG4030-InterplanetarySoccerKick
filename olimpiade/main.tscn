@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cepfcuyuvynt8"]
 
-[ext_resource type="Script" uid="uid://bh03vr4qxkqte" path="res://Scripts/CameraController.cs" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://ddfgmn8d5a4qx" path="res://Scripts/BallKick.cs" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://d2cfi6u11y1of" path="res://UI/GravitySliderController.cs" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://0y6miftnm5vl" path="res://UI/AirResistanceUIController.cs" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://b4lkv8k3b1d85" path="res://Gameplay/AimController.cs" id="4_lquwl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 
@@ -36,22 +36,25 @@ albedo_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 bg_color = Color(0.2817978, 0.70843405, 0.18025675, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_0sqbk"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_df7u4"]
+
 [node name="Main" type="Node3D" unique_id=1121938766]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1549471520]
 environment = SubResource("Environment_q28fh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=569194484]
-transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.7071068, -0.5, -0.61237246, 0.61237246, -0.001322031, -0.018507719, 0.012243271)
+transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.7071068, -0.5, -0.61237246, 0.61237246, -0.05123353, 0.5157833, 4.0556293)
 light_energy = 2.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=362422443]
 transform = Transform3D(1, 0, 0, 0, 0.90248454, 0.43072227, 0, -0.43072227, 0.90248454, -0.014401317, 2.106249, 6.3115025)
 current = true
-script = ExtResource("1_0xm2m")
 
 [node name="Field" type="MeshInstance3D" parent="." unique_id=2116622232]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 20, 0, 0, 4.87996)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 20, -0.016351819, 0, 4.883555)
 mesh = SubResource("PlaneMesh_0sqbk")
 surface_material_override/0 = SubResource("StandardMaterial3D_ig7tw")
 
@@ -134,3 +137,15 @@ step = 0.05
 value = 1.0
 
 [node name="TrajectoryLine" type="MeshInstance3D" parent="." unique_id=60667058]
+
+[node name="AimArrow" type="Node3D" parent="." unique_id=261851738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.0211315)
+script = ExtResource("4_lquwl")
+
+[node name="ArrowShaft" type="MeshInstance3D" parent="AimArrow" unique_id=602017841]
+transform = Transform3D(0.08, 0, 0, 0, 0.08, 0, 0, 0, 1, 0, 0.604, -0.021003246)
+mesh = SubResource("BoxMesh_0sqbk")
+
+[node name="ArrowHead" type="MeshInstance3D" parent="AimArrow" unique_id=1127181887]
+transform = Transform3D(0.705, 0, 0, 0, -2.2729921e-08, 0.08, 0, -0.52, -3.496911e-09, 0, 0.598, -0.7813792)
+mesh = SubResource("PrismMesh_df7u4")
