@@ -59,9 +59,9 @@ public partial class PythonDataReceiver : Node
 		
 		Godot.Collections.Dictionary data = json.Data.AsGodotDictionary();
 		
-		if (!data.ContainsKey("impulse") ||
-			!data.ContainsKey("verticalAngle") ||
-			!data.ContainsKey("lateralAngle"))
+		if (!data.ContainsKey("impulso") ||
+			!data.ContainsKey("angulo_vertical") ||
+			!data.ContainsKey("angulo_lateral"))
 		{
 			GD.PrintErr("Mensagem Incompleta!");
 				
@@ -70,9 +70,9 @@ public partial class PythonDataReceiver : Node
 		
 		KickData kick = new KickData
 		{
-			Impulse = Convert.ToSingle(data["impulse"]),
-			VerticalAngle = Convert.ToSingle(data["verticalAngle"]),
-			LateralAngle = Convert.ToSingle(data["lateralAngle"])
+			Impulse = Convert.ToSingle(data["impulso"]),
+			VerticalAngle = Convert.ToSingle(data["angulo_vertical"]),
+			LateralAngle = Convert.ToSingle(data["angulo_lateral"])
 		};
 		
 		EmitSignal(
