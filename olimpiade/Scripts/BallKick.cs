@@ -26,6 +26,8 @@ public partial class BallKick : MeshInstance3D
 	private KickController kickController;
 	private AimController aimController;
 	
+	private PythonDataReceiver pythonReceiver;
+	
 	// Modifica a gravidade, seguindo o slider(padrão: 9.8)
 	public void SetGravity(float gravity)
 	{
@@ -72,6 +74,12 @@ public partial class BallKick : MeshInstance3D
 			highBar,
 			physicsSettings
 		);
+		
+		pythonReceiver = GetNode<PythonDataReceiver>(
+			"../PythonDataReceiver"
+		);
+		
+		pythonReceiver.KickReceived += OnPythonKickReceived;
 		
 		kickController = new KickController(MaxChargeTime, physicsSettings);
 		aimController = GetNode<AimController>("../AimArrow");
@@ -285,6 +293,29 @@ public partial class BallKick : MeshInstance3D
 		trajectoryRenderer.Clear();
 		
 		groundCollisionHandler.Reset();
+	}
+	
+	private void OnPythonKickReceived(
+	float impulse,
+	float verticalAngle,
+	float lateralAngle)
+	{
+		if (isMoving || isCharging)
+		{
+			GD.Print("Chute ignorado: bola ocupada.");
+			return;
+		}
+
+		KickData data = new KickData
+		{
+			Impulse = impulse,
+			VerticalAngle = verticalAngle,
+			LateralAngle = lateralAngle
+		};
+
+		GD.Print("Chute recebido do Python!");
+
+		StartKick(data);
 	}
 	
 }
