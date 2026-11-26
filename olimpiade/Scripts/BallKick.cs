@@ -24,6 +24,7 @@ public partial class BallKick : MeshInstance3D
 	private TrajectoryRenderer trajectoryRenderer;
 	
 	private KickController kickController;
+	private AimController aimController;
 	
 	// Modifica a gravidade, seguindo o slider(padrão: 9.8)
 	public void SetGravity(float gravity)
@@ -73,6 +74,7 @@ public partial class BallKick : MeshInstance3D
 		);
 		
 		kickController = new KickController(MaxChargeTime);
+		aimController = GetNode<AimController>("../AimArrow");
 		
 		MeshInstance3D trajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
 
@@ -84,15 +86,18 @@ public partial class BallKick : MeshInstance3D
 		if (isCharging)
 		{
 			ChargeTime += (float)delta;
-			// Limita o valor da carga entre 0 e MaxChargeTime
-			// Nesse caso MaxChargeTime = 2.0f
-			ChargeTime = Mathf.Min(ChargeTime, MaxChargeTime);
 
-			double Percentage =
-				(ChargeTime / MaxChargeTime) * 100.0;
+			ChargeTime = Mathf.Min(
+				ChargeTime,
+				MaxChargeTime
+			);
 
-			ChargeBar.Value = Percentage;
+			float chargePercentage = ChargeTime / MaxChargeTime;
+
+			ChargeBar.Value = chargePercentage * 100.0;
 			ChargeBar.Visible = true;
+
+			aimController.SetCharge(chargePercentage);
 		}
 	}
 
@@ -173,6 +178,8 @@ public partial class BallKick : MeshInstance3D
 		if (shouldStop)
 		{
 			isMoving = false;
+			aimController.SetAimVisible(true);
+			aimController.SetCharge(0f);
 		}
 
 	}
@@ -182,11 +189,13 @@ public partial class BallKick : MeshInstance3D
 	{
 		Camera3D camera = GetViewport().GetCamera3D();
 
-		Vector3 direction = camera != null
-			? -camera.GlobalBasis.Z
-			: new Vector3(0, 0, -1);
+		// Vector3 direction = camera != null
+		//	? -camera.GlobalBasis.Z
+		//	: new Vector3(0, 0, -1);
 
 		float speed;
+		
+		Vector3 direction = aimController.GetDirection();
 
 		velocity = kickController.CalculateKickVelocity(
 			ChargeTime,
@@ -198,6 +207,8 @@ public partial class BallKick : MeshInstance3D
 		trajectoryRenderer.AddPoint(GlobalPosition);
 
 		isMoving = true;
+		
+		aimController.SetAimVisible(false);
 
 		groundCollisionHandler.Reset();
 
@@ -218,6 +229,10 @@ public partial class BallKick : MeshInstance3D
 		isMoving = false;
 		isCharging = false;
 		ChargeTime = 0f;
+		
+		aimController.SetCharge(0f);
+		aimController.SetAimVisible(true);
+		aimController.ResetAim();
 
 		ChargeBar.Value = 0;
 		ChargeBar.Visible = false;
