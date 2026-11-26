@@ -7,7 +7,6 @@ public class AirResistanceModel
 	private const float AirDensity = 1.225f;
 	private const float DragCoefficient = 0.25f;
 	private const float BallArea = 0.038f;
-	private const float BallMass = 0.43f;
 
 	public AirResistanceModel(PhysicsSettings physicsSettings)
 	{
@@ -32,7 +31,7 @@ public class AirResistanceModel
 			speed *
 			speed;
 
-		float acceleration = dragForce / BallMass;
+		float acceleration = dragForce / settings.BallMass;
 
 		float intensity = Mathf.Max(
 			settings.AirResistanceIntensity,

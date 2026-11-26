@@ -26,6 +26,8 @@ public partial class BallKick : MeshInstance3D
 	private KickController kickController;
 	private AimController aimController;
 	
+	private PythonDataReceiver pythonReceiver;
+	
 	// Modifica a gravidade, seguindo o slider(padrão: 9.8)
 	public void SetGravity(float gravity)
 	{
@@ -73,7 +75,13 @@ public partial class BallKick : MeshInstance3D
 			physicsSettings
 		);
 		
-		kickController = new KickController(MaxChargeTime);
+		pythonReceiver = GetNode<PythonDataReceiver>(
+			"../PythonDataReceiver"
+		);
+		
+		pythonReceiver.KickReceived += OnPythonKickReceived;
+		
+		kickController = new KickController(MaxChargeTime, physicsSettings);
 		aimController = GetNode<AimController>("../AimArrow");
 		
 		MeshInstance3D trajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
@@ -129,6 +137,21 @@ public partial class BallKick : MeshInstance3D
 		{
 			ResetBall();
 		}
+		
+		// T: iniciar chute teste
+		if (key.Keycode == Key.T &&
+			key.Pressed && !key.Echo &&
+			!isMoving && !isCharging)
+			{
+				KickData testKick = new KickData
+				{
+					Impulse = 3.0f,
+					VerticalAngle = 25.0f,
+					LateralAngle = 20.0f
+				};
+				
+				StartKick(testKick);
+			}
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -180,6 +203,7 @@ public partial class BallKick : MeshInstance3D
 			isMoving = false;
 			aimController.SetAimVisible(true);
 			aimController.SetCharge(0f);
+			aimController.ResetAim();
 		}
 
 	}
@@ -218,6 +242,35 @@ public partial class BallKick : MeshInstance3D
 	        " m/s"
 		);
 	}
+	
+	private void StartKick(KickData data)
+	{
+		float speed;
+
+		velocity = kickController.CalculateKickVelocity(data, out speed);
+
+		trajectoryRenderer.Clear();
+		trajectoryRenderer.AddPoint(GlobalPosition);
+
+		isMoving = true;
+
+		aimController.SetAimVisible(false);
+
+		groundCollisionHandler.Reset();
+
+		GD.Print(
+			"Chute simulado! Impulso: ",
+			data.Impulse.ToString("F2"),
+			" N.s | Velocidade: ",
+			speed.ToString("F2"),
+			" m/s | Ângulo vertical: ",
+			data.VerticalAngle,
+			"° | Ângulo lateral: ",
+			data.LateralAngle,
+	        "°"
+		);
+	}
+
 
 
 	// Reiniciar bola
@@ -240,6 +293,29 @@ public partial class BallKick : MeshInstance3D
 		trajectoryRenderer.Clear();
 		
 		groundCollisionHandler.Reset();
+	}
+	
+	private void OnPythonKickReceived(
+	float impulse,
+	float verticalAngle,
+	float lateralAngle)
+	{
+		if (isMoving || isCharging)
+		{
+			GD.Print("Chute ignorado: bola ocupada.");
+			return;
+		}
+
+		KickData data = new KickData
+		{
+			Impulse = impulse,
+			VerticalAngle = verticalAngle,
+			LateralAngle = lateralAngle
+		};
+
+		GD.Print("Chute recebido do Python!");
+
+		StartKick(data);
 	}
 	
 }

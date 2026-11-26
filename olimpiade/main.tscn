@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d2cfi6u11y1of" path="res://UI/GravitySliderController.cs" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://0y6miftnm5vl" path="res://UI/AirResistanceUIController.cs" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://b4lkv8k3b1d85" path="res://Gameplay/AimController.cs" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://c3xsomnkoo45p" path="res://PythonDataReceiver.cs" id="5_lquwl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 
@@ -149,3 +150,6 @@ mesh = SubResource("BoxMesh_0sqbk")
 [node name="ArrowHead" type="MeshInstance3D" parent="AimArrow" unique_id=1127181887]
 transform = Transform3D(0.705, 0, 0, 0, -2.2729921e-08, 0.08, 0, -0.52, -3.496911e-09, 0, 0.598, -0.7813792)
 mesh = SubResource("PrismMesh_df7u4")
+
+[node name="PythonDataReceiver" type="Node" parent="." unique_id=1930251040]
+script = ExtResource("5_lquwl")
