@@ -4,7 +4,7 @@ import serial
 import json
 import socket
 
-PORTA = "COM13"  
+PORTA = "COM4"  
 BAUD = 115200
 
 MASSA_BOLA = 0.3582 
@@ -142,20 +142,13 @@ try:
               plt.legend()
               plt.tight_layout()
 
-              # Reseta as listas e incrementa o contador para o próximo teste
-              dados_x, dados_y, dados_z = [], [], []
-              contador += 1
-
-              #plt.show()
-              #plt.close()
-              print("Aguardando o próximo chute...")
-
               # 7. Envia dados via udp para o script em Csharp da respresentação gráfica
+
+              # Cria o socket UDP
 
               IP_DESTINO = "127.0.0.1"
               PORTA = 4242
 
-              # Cria o socket UDP
               sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 
 
@@ -173,6 +166,20 @@ try:
                 # Envia o pacote UDP para o C#
                 sock.sendto(mensagem, (IP_DESTINO, PORTA))
                 print("Dados enviados via UDP para o C#!") 
+
+              enviar_dados_para_csharp(impulso_contato, angulo_vertical_graus, angulo_horizontal_graus)
+
+              # Reseta as listas e incrementa o contador para o próximo teste
+              dados_x, dados_y, dados_z = [], [], []
+              contador += 1
+
+              #plt.show()
+              #plt.close()
+              print("Aguardando o próximo chute...")
+
+              
+
+              
 
         except ValueError:
           pass
