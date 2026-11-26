@@ -195,6 +195,7 @@ public partial class BallKick : MeshInstance3D
 			isMoving = false;
 			aimController.SetAimVisible(true);
 			aimController.SetCharge(0f);
+			aimController.ResetAim();
 		}
 
 	}
