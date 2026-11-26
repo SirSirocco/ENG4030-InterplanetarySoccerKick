@@ -178,6 +178,8 @@ public partial class BallKick : MeshInstance3D
 		if (shouldStop)
 		{
 			isMoving = false;
+			aimController.SetAimVisible(true);
+			aimController.SetCharge(0f);
 		}
 
 	}
@@ -205,6 +207,8 @@ public partial class BallKick : MeshInstance3D
 		trajectoryRenderer.AddPoint(GlobalPosition);
 
 		isMoving = true;
+		
+		aimController.SetAimVisible(false);
 
 		groundCollisionHandler.Reset();
 
@@ -227,6 +231,8 @@ public partial class BallKick : MeshInstance3D
 		ChargeTime = 0f;
 		
 		aimController.SetCharge(0f);
+		aimController.SetAimVisible(true);
+		aimController.ResetAim();
 
 		ChargeBar.Value = 0;
 		ChargeBar.Visible = false;

@@ -139,7 +139,7 @@ value = 1.0
 [node name="TrajectoryLine" type="MeshInstance3D" parent="." unique_id=60667058]
 
 [node name="AimArrow" type="Node3D" parent="." unique_id=261851738]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.0211315)
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 4.0211315)
 script = ExtResource("4_lquwl")
 
 [node name="ArrowShaft" type="MeshInstance3D" parent="AimArrow" unique_id=602017841]

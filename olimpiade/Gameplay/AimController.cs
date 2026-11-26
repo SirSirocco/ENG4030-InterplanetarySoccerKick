@@ -1,10 +1,11 @@
-
 using Godot;
 
 public partial class AimController : Node3D
 {
 	[Export]
 	public float RotationSpeed { get; set; } = 1.5f;
+	
+	private Vector3 initialRotation;
 	
 	private Node3D ball;
 
@@ -18,6 +19,8 @@ public partial class AimController : Node3D
 	public override void _Ready()
 	{
 		ball = GetParent().GetNode<Node3D>("Ball");
+		
+		initialRotation = Rotation;
 		
 		arrowShaft = GetNode<MeshInstance3D>("ArrowShaft");
 		arrowHead = GetNode<MeshInstance3D>("ArrowHead");
@@ -79,5 +82,15 @@ public partial class AimController : Node3D
 		float length = Mathf.Lerp(0.35f, 1.5f, charge);
 
 		Scale = new Vector3(1f, 1f, length);
+	}
+	
+	public void SetAimVisible(bool visible)
+	{
+		Visible = visible;
+	}
+	
+	public void ResetAim()
+	{
+		Rotation = initialRotation;
 	}
 }
