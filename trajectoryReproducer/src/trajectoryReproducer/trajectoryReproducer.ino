@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "firmware/RoboticArm.h"
+#include "../firmware/RoboticArm.h"
 #include "trajectory.h"
 
 #define END_FLAG "END"
