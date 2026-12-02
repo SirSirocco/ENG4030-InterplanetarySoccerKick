@@ -7,7 +7,7 @@ class RoboticArm
 {
 public:
     RoboticArm(uint8_t pinMainServo, uint8_t pinAuxiliaryServo);
-    void begin();
+    void begin(void);
     void moveToPosition(float x, float y);
 
 private:

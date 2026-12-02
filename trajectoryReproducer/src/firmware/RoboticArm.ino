@@ -31,7 +31,7 @@ RoboticArm::RoboticArm(uint8_t pinMainServo, uint8_t pinAuxiliaryServo)
     : _pinMainServo(pinMainServo),
       _pinAuxiliaryServo(pinAuxiliaryServo) {}
 
-void RoboticArm::begin()
+void RoboticArm::begin(void)
 {
     _mainServo.attach(_pinMainServo);
     _auxiliaryServo.attach(_pinAuxiliaryServo);
