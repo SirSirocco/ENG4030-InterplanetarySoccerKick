@@ -2,13 +2,13 @@
 #include "RoboticArm.h"
 #include "RoboticArm.config.h"
 
-constexpr float auxAngleMax = AUX_ARM_ANGLE_MAX;
-constexpr float auxAngleMin = AUX_ARM_ANGLE_MIN;
-constexpr float cosLimit = 1.0f;
-constexpr float l0 = MAIN_ARM_LENGTH;
-constexpr float l1 = AUX_ARM_LENGTH;
-constexpr float mainAngleMax = MAIN_ARM_ANGLE_MAX;
-constexpr float mainAngleMin = MAIN_ARM_ANGLE_MIN;
+constexpr float auxAngleMax = AUX_ARM_ANGLE_MAX,
+                auxAngleMin = AUX_ARM_ANGLE_MIN,
+                cosLimit = 1.0f,
+                l0 = MAIN_ARM_LENGTH,
+                l1 = AUX_ARM_LENGTH,
+                mainAngleMax = MAIN_ARM_ANGLE_MAX,
+                mainAngleMin = MAIN_ARM_ANGLE_MIN;
 
 static float radiansToDegrees(float radians)
 {
