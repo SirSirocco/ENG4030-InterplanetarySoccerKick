@@ -8,6 +8,8 @@ public partial class TrajectoryRenderer
 	private StandardMaterial3D trajectoryMaterial;
 
 	private List<Vector3> trajectoryPoints = new();
+	
+	private List<float> timeStamps = new List<float>();
 
 	private const float MinPointDistance = 0.05f;
 
@@ -26,7 +28,7 @@ public partial class TrajectoryRenderer
 		trajectoryLine.Mesh = trajectoryMesh;
 	}
 
-	public void AddPoint(Vector3 position)
+	public void AddPoint(Vector3 position, float timeStamp)
 	{
 		if (trajectoryPoints.Count > 0)
 		{
@@ -38,6 +40,7 @@ public partial class TrajectoryRenderer
 		}
 
 		trajectoryPoints.Add(position);
+		timeStamps.Add(timeStamp);
 		UpdateTrajectory();
 	}
 
@@ -67,4 +70,13 @@ public partial class TrajectoryRenderer
 
 		trajectoryMesh.SurfaceEnd();
 	}
+	
+	public List<Vector3> GetTrajectoryPoints() {
+		return trajectoryPoints;
+	}
+	
+	public List<float> GetTimeStamps() {
+		return timeStamps;
+	}
+	
 }

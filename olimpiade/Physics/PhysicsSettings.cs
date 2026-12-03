@@ -9,4 +9,7 @@ public class PhysicsSettings
 	
 	public bool AirResistanceEnabled { get; set; } = false;
 	public float AirResistanceIntensity { get; set; } = 1.0f;
+	
+	// public List<float> GravityPreset = { 3.7f, 8.9f, 9.81f, 3.7f, 24.8f, 10.4f, 8.7f, 11.2f };
+	
 }

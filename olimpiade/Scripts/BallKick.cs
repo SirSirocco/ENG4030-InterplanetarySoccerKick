@@ -23,6 +23,8 @@ public partial class BallKick : MeshInstance3D
 	
 	private TrajectoryRenderer trajectoryRenderer;
 	
+	private ExportTrajectory trajectoryExporter;
+	
 	private KickController kickController;
 	private AimController aimController;
 	
@@ -87,6 +89,9 @@ public partial class BallKick : MeshInstance3D
 		MeshInstance3D trajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
 
 		trajectoryRenderer = new TrajectoryRenderer(trajectoryLine);
+		
+		trajectoryExporter = GetNode<ExportTrajectory>("../ExportTrajectory");
+		trajectoryExporter.SetTrajectoryRenderer(trajectoryRenderer);
 	}
 
 	public override void _Process(double delta)
@@ -175,7 +180,7 @@ public partial class BallKick : MeshInstance3D
 		);
 		
 		// Adicionar ponto para trajetória desenhada
-		trajectoryRenderer.AddPoint(GlobalPosition);
+		trajectoryRenderer.AddPoint(GlobalPosition, dt);
 
 		// Verificar colisão com as traves
 		Vector3 ballPosition = GlobalPosition;
@@ -201,6 +206,9 @@ public partial class BallKick : MeshInstance3D
 		if (shouldStop)
 		{
 			isMoving = false;
+			
+			trajectoryExporter.SaveCSV();
+			
 			aimController.SetAimVisible(true);
 			aimController.SetCharge(0f);
 			aimController.ResetAim();
@@ -228,7 +236,7 @@ public partial class BallKick : MeshInstance3D
 		);
 
 		trajectoryRenderer.Clear();
-		trajectoryRenderer.AddPoint(GlobalPosition);
+		trajectoryRenderer.AddPoint(GlobalPosition, 0f);
 
 		isMoving = true;
 		
@@ -250,7 +258,7 @@ public partial class BallKick : MeshInstance3D
 		velocity = kickController.CalculateKickVelocity(data, out speed);
 
 		trajectoryRenderer.Clear();
-		trajectoryRenderer.AddPoint(GlobalPosition);
+		trajectoryRenderer.AddPoint(GlobalPosition, 0f);
 
 		isMoving = true;
 
