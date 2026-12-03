@@ -9,7 +9,7 @@ struct Point
   unsigned long delayMs;
 };
 
-static const Point trajectory[] = static const Point trajectory[] = {
+static const Point trajectory[] = {
     {-2.5000f, 0.0000f, 50},
     {-3.1823f, 0.2784f, 50},
     {-3.8298f, 0.6753f, 50},
