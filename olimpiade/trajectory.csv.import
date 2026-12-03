@@ -6,10 +6,10 @@ uid="uid://uuheidp0q84p"
 
 [deps]
 
-files=["res://trajectory.Height.translation", "res://trajectory.Time.translation"]
+files=["res://trajectory.Y.translation", "res://trajectory.Time.translation"]
 
 source_file="res://trajectory.csv"
-dest_files=["res://trajectory.Height.translation", "res://trajectory.Time.translation"]
+dest_files=["res://trajectory.Y.translation", "res://trajectory.Time.translation"]
 
 [params]
 

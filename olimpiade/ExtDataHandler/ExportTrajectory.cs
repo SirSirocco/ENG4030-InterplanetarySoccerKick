@@ -198,10 +198,12 @@ public partial class ExportTrajectory : Node
 
 		foreach (float[] point in TransformedData)
 		{
+			int delayMs = Mathf.RoundToInt(point[2] * 1000f);
+
 			string message =
 				point[0].ToString("F3", CultureInfo.InvariantCulture) + "," +
 				point[1].ToString("F3", CultureInfo.InvariantCulture) + "," +
-				point[2].ToString("F3", CultureInfo.InvariantCulture);
+				delayMs.ToString(CultureInfo.InvariantCulture);
 
 			serialPort.WriteLine(message);
 		}
