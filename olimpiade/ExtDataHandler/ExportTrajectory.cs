@@ -189,20 +189,34 @@ public partial class ExportTrajectory : Node
 	
 	public void SendSerial()
 	{
-		
 		if (serialPort == null || !serialPort.IsOpen)
 		{
 			GD.PrintErr("Porta serial não está aberta!");
 			return;
 		}
 
-		foreach (float[] point in TransformedData)
+		for (int i = 0; i < TransformedData.Count; i++)
 		{
-			int delayMs = Mathf.RoundToInt(point[2] * 1000f);
+			float xCm = TransformedData[i][0] * 100f;
+			float yCm = TransformedData[i][1] * 100f;
+
+			// Intervalo entre este ponto e o próximo.
+			float intervalSeconds = 0f;
+
+			if (i < TransformedData.Count - 1)
+			{
+				intervalSeconds =
+					TransformedData[i + 1][2] - TransformedData[i][2];
+			}
+
+			uint delayMs = (uint)Mathf.Max(
+				0,
+				Mathf.RoundToInt(intervalSeconds * 1000f)
+			);
 
 			string message =
-				point[0].ToString("F3", CultureInfo.InvariantCulture) + "," +
-				point[1].ToString("F3", CultureInfo.InvariantCulture) + "," +
+				xCm.ToString("F3", CultureInfo.InvariantCulture) + "," +
+				yCm.ToString("F3", CultureInfo.InvariantCulture) + "," +
 				delayMs.ToString(CultureInfo.InvariantCulture);
 
 			serialPort.WriteLine(message);
@@ -210,7 +224,7 @@ public partial class ExportTrajectory : Node
 
 		serialPort.WriteLine("END");
 
-		GD.Print("Dados enviados pela serial!");
+		GD.Print("Trajetória enviada pela serial!");
 	}
 	
 	public void SaveCSV()
@@ -224,14 +238,13 @@ public partial class ExportTrajectory : Node
 		}
 
 		TransformTrajectory();
+		PrintTrajectoryData();
 
 		if (TransformedData.Count == 0)
 		{
 			GD.PrintErr("Não foi possível transformar a trajetória.");
 			return;
 		}
-		
-		SendSerial();
 		
 		string path = ProjectSettings.GlobalizePath("res://trajectory.csv");
 		
@@ -260,6 +273,31 @@ public partial class ExportTrajectory : Node
 		catch (Exception e)
 		{
 			GD.PrintErr("Erro ao salvar CSV: ", e.Message);
+		}
+	}
+	
+	public void PrintTrajectoryData()
+	{
+		for (int i = 0; i < TransformedData.Count; i++)
+		{
+			float xCm = TransformedData[i][0] * 100f;
+			float yCm = TransformedData[i][1] * 100f;
+
+			float delayMs = 0f;
+
+			if (i < TransformedData.Count - 1)
+			{
+				delayMs = (
+					TransformedData[i + 1][2] -
+					TransformedData[i][2]
+				) * 1000f;
+			}
+
+			GD.Print(
+				$"Ponto {i}: X={xCm:F2} cm, " +
+				$"Y={yCm:F2} cm, " +
+				$"Intervalo={delayMs:F0} ms"
+			);
 		}
 	}
 	

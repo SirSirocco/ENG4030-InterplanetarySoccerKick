@@ -1,9 +1,9 @@
 #include <stdio.h>
-#include "../firmware/RoboticArm.h"
+#include "RoboticArm.h"
 #include "trajectory.h"
 
 #define END_FLAG "END"
-#define EXTERNAL_MODE 0
+#define EXTERNAL_MODE 1
 #define POINT_FORMAT " %f , %f , %lu"
 
 constexpr uint8_t AUX_SERVO_PIN = 10,
@@ -53,6 +53,7 @@ void runExternalTrajectory(void)
     if (externalTrajectoryFinished)
         return;
     playExternalTrajectory();
+    
 }
 
 void runInternalTrajectory(void)
