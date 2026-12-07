@@ -64,11 +64,11 @@ public partial class BallKick : MeshInstance3D
 		ChargeBar.Value = 0;
 		ChargeBar.Visible = false;
 
-		MeshInstance3D leftBar = GetNode<MeshInstance3D>("../LeftBar");
+		MeshInstance3D leftBar = GetNode<MeshInstance3D>("../Goal/LeftBar");
 
-		MeshInstance3D rightBar = GetNode<MeshInstance3D>("../RightBar");
+		MeshInstance3D rightBar = GetNode<MeshInstance3D>("../Goal/RightBar");
 
-		MeshInstance3D highBar = GetNode<MeshInstance3D>("../HighBar");
+		MeshInstance3D highBar = GetNode<MeshInstance3D>("../Goal/HighBar");
 
 		collisionHandler = new CollisionHandler(
 			leftBar,
