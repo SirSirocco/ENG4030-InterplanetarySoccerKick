@@ -20,7 +20,13 @@
   - https://iupac.qmul.ac.uk/AtWt/
 - Moon's gravity (p. 18):
   - https://ssd.jpl.nasa.gov/doc/lunar_cmd_2005_jpl_d32296.pdf
+- Sutherland's Law:
+  - CE-087-Calculation-of-Gas-Density-and-Viscosity.pdf
+  - Sutherland_1893_Paper_on_Viscosity.pdf
 - Temperature at 1 BAR:
   - https://pds-atmospheres.nmsu.edu/education_and_outreach/encyclopedia/atmospheric_parameters.htm
 - Temperature at SURFACE:
   - https://science.nasa.gov/resource/solar-system-temperatures/
+- Wilke's Law:
+  - cdc_10045_DS1.pdf
+  - project-rand-memorand_13-07-1951.pdf
