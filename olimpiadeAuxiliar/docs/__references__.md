@@ -1,0 +1,26 @@
+# References
+
+- Atmospheric density:
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html
+  - https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
+- Drag coefficient calculation formula:
+  - The drag coefficient of a sphere: An approximation using Shanks transform
+    - M.D. Mikhailov a, A.P. Silva Freire b,⁎
+    - Mechanical Engineering Program (PEM/COPPE/UFRJ), C.P. 68503, 21941-972, Rio de Janeiro, Brazil
+- Gravity (except the Moon):
+  - https://ssd.jpl.nasa.gov/planets/phys_par.html#refs
+- Molar masses:
+  - https://iupac.qmul.ac.uk/AtWt/
+- Moon's gravity (p. 18):
+  - https://ssd.jpl.nasa.gov/doc/lunar_cmd_2005_jpl_d32296.pdf
+- Temperature at 1 BAR:
+  - https://pds-atmospheres.nmsu.edu/education_and_outreach/encyclopedia/atmospheric_parameters.htm
+- Temperature at SURFACE:
+  - https://science.nasa.gov/resource/solar-system-temperatures/
