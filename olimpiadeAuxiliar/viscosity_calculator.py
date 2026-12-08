@@ -1,7 +1,7 @@
 import csv
-import re
 from pathlib import Path
 
+from molar_mass import MolarMass
 from sutherland import CalculatorSingleGas, Sutherland
 from wilke import CalculatorMixtureViscosity, CalculatorWilke
 
@@ -12,7 +12,6 @@ from wilke import CalculatorMixtureViscosity, CalculatorWilke
 ATOMIC_WEIGHTS_CSV = Path(__file__).with_name("atomic_weights.csv")
 CELESTIAL_BODIES_CSV = Path(__file__).with_name("celestial_bodies.csv")
 SUTHERLAND_CSV = Path(__file__).with_name("sutherland.csv")
-_FORMULA_PART = re.compile(r"([A-Z][a-z]?)(\d*)")
 
 # Volume/mole fractions by species: N2, O2, Ar, CO2, H2, He, CH4
 COMPOSITIONS = {
@@ -87,17 +86,6 @@ COMPOSITIONS = {
 # ==============================================================================
 
 
-def load_atomic_weights(
-    path: Path = ATOMIC_WEIGHTS_CSV,
-) -> dict[str, float]:
-    """Map element symbols to atomic weights (g/mol) from the atomic-weights table."""
-    weights = {}
-    with path.open(newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            weights[row["symbol"]] = float(row["atomic_weight"])
-    return weights
-
-
 def load_temperatures(
     path: Path = CELESTIAL_BODIES_CSV,
 ) -> dict[str, dict[str, float | str]]:
@@ -118,31 +106,6 @@ def load_temperatures(
     return temperatures
 
 
-def molar_mass(formula: str, atomic_weights: dict[str, float] | None = None) -> float:
-    """Molar mass (g/mol) of a formula such as ``N2`` or ``CH4``.
-
-    Counts each element in the formula and multiplies by its atomic weight
-    from the table. A missing count means one atom, as in ``Ar`` or the C in ``CH4``.
-    """
-    if atomic_weights is None:
-        atomic_weights = load_atomic_weights()
-    if not formula or _FORMULA_PART.sub("", formula):
-        raise ValueError(f"Invalid chemical formula: {formula}")
-
-    total = 0.0
-    for symbol, count in _FORMULA_PART.findall(formula):
-        try:
-            weight = atomic_weights[symbol]
-        except KeyError:
-            raise ValueError(f"No atomic weight for {symbol} in {formula}") from None
-        total += weight * (int(count) if count else 1)
-    return total
-
-
-ATOMIC_WEIGHTS = load_atomic_weights()
-MOLAR_MASSES_ALL = {
-    species: molar_mass(species, ATOMIC_WEIGHTS) for species in COMPOSITIONS["Earth"]
-}
 BODY_TEMPERATURES = load_temperatures()
 PLANETARY_ATMOSPHERES = {
     body: {
@@ -156,14 +119,24 @@ PLANETARY_ATMOSPHERES = {
 
 if __name__ == "__main__":
     sutherland: CalculatorSingleGas = Sutherland(SUTHERLAND_CSV)
+    molar_mass: MolarMass = MolarMass(ATOMIC_WEIGHTS_CSV)
     calculator_mixture: CalculatorMixtureViscosity = CalculatorWilke()
+
+    formulas = ["N2", "O2", "Ar", "CO2", "H2", "He", "CH4"]
+    masses = molar_mass.calculate_molar_mass(formulas)
+    print(f"{'Species':<20} | {'Molar mass (g/mol)':<20}")
+    print("-" * 43)
+    for formula, mass in masses.items():
+        print(f"{formula:<20} | {mass:<20.3f}")
+
+    print()
     print(f"{'Planet':<20} | {'Temp (K)':<10} | {'Viscosity (uPa*s)':<20}")
     print("-" * 56)
     for body, atmosphere in PLANETARY_ATMOSPHERES.items():
         temp_k = atmosphere["temperature_k"]
         mu_pure = sutherland.calculate_viscosity(temp_k)
         mu_mix = calculator_mixture.calculate_mixture_viscosity(
-            atmosphere["composition"], mu_pure, MOLAR_MASSES_ALL
+            atmosphere["composition"], mu_pure, masses
         )
         label = f"{body} ({atmosphere['temperature']})"
         print(f"{label:<20} | {temp_k:<10.2f} | {mu_mix:<20.2f}")
