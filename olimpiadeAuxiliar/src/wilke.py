@@ -28,6 +28,12 @@ class CalculatorWilke(CalculatorMixtureViscosity):
         viscosities: dict[str, float],
         molar_masses: dict[str, float],
     ) -> float:
+        total_fraction = 0.0
+        for fraction in mole_fractions.values():
+            total_fraction += fraction
+        if total_fraction == 0.0:
+            return 0.0
+
         x, mu, molar_mass = self.__components(mole_fractions, viscosities, molar_masses)
         phi = self.__phi_matrix(mu, molar_mass)
         return self.__mixture(x, mu, phi)

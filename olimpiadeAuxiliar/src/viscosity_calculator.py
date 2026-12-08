@@ -12,64 +12,51 @@ ATMOSPHERES_CSV = DATA / "atmospheres.csv"
 CELESTIAL_BODIES_CSV = DATA / "celestial_bodies.csv"
 SUTHERLAND_CSV = DATA / "sutherland.csv"
 
+BODY = "body"
+COMPOSITION = "composition"
+TEMPERATURE_K = "temperature_k"
+VISCOSITY_UPA_S = "viscosity_uPa_s"
+
 
 def main() -> None:
-    sutherland: CalculatorSingleGas = Sutherland(SUTHERLAND_CSV)
-    molar_mass: MolarMass = MolarMass(ATOMIC_WEIGHTS_CSV)
+    calculator_single_gas: CalculatorSingleGas = Sutherland(SUTHERLAND_CSV)
     calculator_mixture: CalculatorMixtureViscosity = CalculatorWilke()
-    atmospheres = PlanetaryAtmospheres(
-        CELESTIAL_BODIES_CSV, ATMOSPHERES_CSV
-    ).get_planetary_atmospheres()
+    molar_mass: MolarMass = MolarMass(ATOMIC_WEIGHTS_CSV)
+    planetary_atmospheres = PlanetaryAtmospheres(CELESTIAL_BODIES_CSV, ATMOSPHERES_CSV)
 
-    formulas = list(next(iter(atmospheres.values()))["composition"])
+    atmospheres = planetary_atmospheres.get_planetary_atmospheres()
+    formulas = composition_formulas(ATMOSPHERES_CSV)
     masses = molar_mass.calculate_molar_mass(formulas)
-    print(f"{'Species':<20} | {'Molar mass (g/mol)':<20}")
-    print("-" * 43)
-    for formula, mass in masses.items():
-        print(f"{formula:<20} | {mass:<20.3f}")
-
     viscosities = {}
-    print()
-    print(f"{'Planet':<20} | {'Temp (K)':<10} | {'Viscosity (uPa*s)':<20}")
-    print("-" * 56)
-    for body, atmosphere in atmospheres.items():
-        composition = atmosphere["composition"]
-        total_fraction = 0.0
-        for fraction in composition.values():
-            total_fraction += fraction
-        if total_fraction == 0.0:
-            continue
 
-        temp_k = atmosphere["temperature_k"]
-        mu_pure = sutherland.calculate_viscosity(temp_k)
-        mu_uPa_s = calculator_mixture.calculate_mixture_viscosity(
+    for body, atmosphere in atmospheres.items():
+        composition = atmosphere[COMPOSITION]
+        temp_k = atmosphere[TEMPERATURE_K]
+        mu_pure = calculator_single_gas.calculate_viscosity(formulas, temp_k)
+        viscosities[body] = calculator_mixture.calculate_mixture_viscosity(
             composition, mu_pure, masses
         )
-        viscosities[body] = mu_uPa_s
-        label = f"{body} ({atmosphere['temperature']})"
-        print(f"{label:<20} | {temp_k:<10.2f} | {mu_uPa_s:<20.2f}")
 
     write_viscosities(CELESTIAL_BODIES_CSV, viscosities)
+
+
+def composition_formulas(path: Path) -> list[str]:
+    """Species names from the atmosphere table columns."""
+    with path.open(newline="", encoding="utf-8") as table:
+        columns = list(csv.DictReader(table).fieldnames)
+    columns.remove(BODY)
+    return columns
 
 
 def write_viscosities(path: Path, viscosities_uPa_s: dict[str, float]) -> None:
     """Write viscosity_uPa_s for each calculated body. Other cells stay as they are."""
     with path.open(newline="", encoding="utf-8") as table:
         reader = csv.DictReader(table)
-        fieldnames = [
-            "viscosity_uPa_s" if name == "viscosity_kg_m_s" else name
-            for name in reader.fieldnames
-        ]
+        fieldnames = reader.fieldnames
         rows = list(reader)
 
     for row in rows:
-        previous = row.pop("viscosity_kg_m_s", None)
-        mu_uPa_s = viscosities_uPa_s.get(row["body"])
-        if mu_uPa_s is None:
-            if previous is not None:
-                row["viscosity_uPa_s"] = previous
-            continue
-        row["viscosity_uPa_s"] = f"{mu_uPa_s:.2f}"
+        row[VISCOSITY_UPA_S] = f"{viscosities_uPa_s[row[BODY]]:.2f}"
 
     with path.open("w", newline="", encoding="utf-8") as table:
         writer = csv.DictWriter(table, fieldnames=fieldnames)

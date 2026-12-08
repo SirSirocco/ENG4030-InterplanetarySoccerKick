@@ -8,8 +8,10 @@ class CalculatorSingleGas(ABC):
     """Interface for the viscosity of one gas."""
 
     @abstractmethod
-    def calculate_viscosity(self, temperature: float) -> dict[str, float]:
-        """Dynamic viscosity (uPa*s) of each gas at temperature (K)."""
+    def calculate_viscosity(
+        self, species: list[str], temperature: float
+    ) -> dict[str, float]:
+        """Dynamic viscosity (uPa*s) of each species at temperature (K)."""
         pass
 
 
@@ -20,10 +22,13 @@ class Sutherland(CalculatorSingleGas):
         # mu_0 in uPa*s. s_const and t_ref in K.
         self.SUTHERLAND = self.__load(path)
 
-    def calculate_viscosity(self, temperature: float) -> dict[str, float]:
+    def calculate_viscosity(
+        self, species: list[str], temperature: float
+    ) -> dict[str, float]:
         viscosities = {}
-        for species, constants in self.SUTHERLAND.items():
-            viscosities[species] = self.__viscosity(
+        for name in species:
+            constants = self.SUTHERLAND[name]
+            viscosities[name] = self.__viscosity(
                 temperature,
                 constants.mu_0,
                 constants.s_const,
