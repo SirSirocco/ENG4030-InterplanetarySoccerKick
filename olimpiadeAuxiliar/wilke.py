@@ -28,7 +28,6 @@ class CalculatorWilke(CalculatorMixtureViscosity):
         viscosities: dict[str, float],
         molar_masses: dict[str, float],
     ) -> float:
-        """Mixture viscosity (uPa*s) from composition, pure viscosities, and molar masses."""
         x, mu, molar_mass = self.__components(mole_fractions, viscosities, molar_masses)
         phi = self.__phi_matrix(mu, molar_mass)
         return self.__mixture(x, mu, phi)
