@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cepfcuyuvynt8"]
 
+[ext_resource type="Texture2D" uid="uid://b0msgwjh65ef8" path="res://Assets/Textures/soccer_ball_uv_texture_v2.png" id="1_dg77c"]
 [ext_resource type="Script" uid="uid://ddfgmn8d5a4qx" path="res://CoreMechanics/BallKick.cs" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://d2cfi6u11y1of" path="res://UI/GravitySliderController.cs" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://0y6miftnm5vl" path="res://UI/AirResistanceUIController.cs" id="4_1bvp3"]
@@ -32,14 +33,10 @@ albedo_color = Color(0.22352941, 0.53333336, 0.26666668, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_q28fh"]
 lightmap_size_hint = Vector2i(17, 9)
-add_uv2 = true
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_efxa6"]
-load_path = "res://.godot/imported/MapaUVBolaDeFutebol.png-b3c6c8f8a650aec99cd80ce8ff29be8a.s3tc.ctex"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
 albedo_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
-albedo_texture = SubResource("CompressedTexture2D_efxa6")
+albedo_texture = ExtResource("1_dg77c")
 roughness = 0.75
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
