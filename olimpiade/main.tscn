@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://cepfcuyuvynt8"]
 
-[ext_resource type="Script" uid="uid://ddfgmn8d5a4qx" path="res://Scri/BallKick.cs" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://ddfgmn8d5a4qx" path="res://CoreMechanics/BallKick.cs" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://d2cfi6u11y1of" path="res://UI/GravitySliderController.cs" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://0y6miftnm5vl" path="res://UI/AirResistanceUIController.cs" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://cumhv51fjlmi" path="res://Planets/PlanetSelector.cs" id="4_272bh"]
 [ext_resource type="Script" uid="uid://b4lkv8k3b1d85" path="res://Gameplay/AimController.cs" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://c3xsomnkoo45p" path="res://ExtDataHandler/PythonDataReceiver.cs" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://cr0vyt10qsfqr" path="res://ExtDataHandler/ExportTrajectory.cs" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://brdpp676sn8kk" path="res://Planets/PlanetManager.cs" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://coh3iwnw5l4ie" path="res://Assets/Environment/Trees/CommonTree_1.fbx" id="8_kek77"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_top_color = Color(0.38431373, 0.45490196, 0.54901963, 1)
@@ -77,6 +80,13 @@ bottom_radius = 19.341
 height = 6.512
 radial_segments = 6
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_4c57u"]
+material = SubResource("StandardMaterial3D_0sqbk")
+top_radius = 0.2
+bottom_radius = 35.402
+height = 26.357
+radial_segments = 6
+
 [sub_resource type="BoxMesh" id="BoxMesh_q28fh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
@@ -93,7 +103,7 @@ transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.707106
 light_energy = 2.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=362422443]
-transform = Transform3D(1, 0, 0, 0, 0.90248454, 0.43072227, 0, -0.43072227, 0.90248454, -0.014401317, 2.106249, 6.3115025)
+transform = Transform3D(1, 0, 0, 0, 0.9595837, 0.28142348, 0, -0.28142348, 0.9595837, -0.014401317, 2.106249, 6.711375)
 current = true
 
 [node name="Field" type="MeshInstance3D" parent="." unique_id=2116622232]
@@ -167,6 +177,43 @@ max_value = 3.0
 step = 0.05
 value = 1.0
 
+[node name="PlanetSelector" type="Control" parent="CanvasLayer" unique_id=6645798]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("4_272bh")
+
+[node name="OptionButton" type="OptionButton" parent="CanvasLayer/PlanetSelector" unique_id=856551145]
+layout_mode = 0
+offset_left = -83.0
+offset_right = 35.0
+offset_bottom = 40.0
+focus_mode = 0
+item_count = 4
+popup/item_0/text = "Terra"
+popup/item_0/id = 0
+popup/item_1/text = "Marte"
+popup/item_1/id = 1
+popup/item_2/text = "Lua"
+popup/item_2/id = 2
+popup/item_3/text = "Júpiter"
+popup/item_3/id = 3
+
+[node name="AmbientLabel" type="Label" parent="CanvasLayer/PlanetSelector" unique_id=1440467543]
+layout_mode = 0
+offset_left = -158.0
+offset_top = 8.0
+offset_right = 2.0
+offset_bottom = 31.0
+text = "Planeta:"
+
 [node name="TrajectoryLine" type="MeshInstance3D" parent="." unique_id=60667058]
 
 [node name="AimArrow" type="Node3D" parent="." unique_id=261851738]
@@ -192,7 +239,7 @@ script = ExtResource("6_7mycd")
 [node name="Mountains" type="Node3D" parent="Background" unique_id=1738795009]
 
 [node name="Mountain1" type="MeshInstance3D" parent="Background/Mountains" unique_id=340431549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.792777, 0, -36.256588)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.792777, 0, -50.219074)
 mesh = SubResource("CylinderMesh_7mycd")
 
 [node name="Mountain2" type="MeshInstance3D" parent="Background/Mountains" unique_id=470621497]
@@ -208,7 +255,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.788034, 0, -28.776665)
 mesh = SubResource("CylinderMesh_q28fh")
 
 [node name="Mountain5" type="MeshInstance3D" parent="Background/Mountains" unique_id=1970340785]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8897533, 0, -38.327843)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8897533, 0, -49.19973)
 mesh = SubResource("CylinderMesh_q28fh")
 
 [node name="Mountain6" type="MeshInstance3D" parent="Background/Mountains" unique_id=1872249879]
@@ -218,6 +265,28 @@ mesh = SubResource("CylinderMesh_q28fh")
 [node name="Mountain7" type="MeshInstance3D" parent="Background/Mountains" unique_id=211913783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.573175, 0, -59.151108)
 mesh = SubResource("CylinderMesh_kek77")
+
+[node name="Mountain8" type="MeshInstance3D" parent="Background/Mountains" unique_id=625239637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.275536, 0, -92.13755)
+mesh = SubResource("CylinderMesh_4c57u")
+
+[node name="PlanetObjects" type="Node3D" parent="Background" unique_id=1894941651]
+
+[node name="EarthObjects" type="Node3D" parent="Background/PlanetObjects" unique_id=449919073]
+
+[node name="Trees" type="Node3D" parent="Background/PlanetObjects/EarthObjects" unique_id=2017865517]
+
+[node name="CommonTree_1" parent="Background/PlanetObjects/EarthObjects/Trees" unique_id=850523647 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.176444, 5.9604645e-08, -18.466156)
+
+[node name="CommonTree_2" parent="Background/PlanetObjects/EarthObjects/Trees" unique_id=1510223065 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.964289, 5.9604645e-08, -20.589905)
+
+[node name="CommonTree_3" parent="Background/PlanetObjects/EarthObjects/Trees" unique_id=1360116185 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.997538, 5.9604645e-08, -11.812619)
+
+[node name="CommonTree_4" parent="Background/PlanetObjects/EarthObjects/Trees" unique_id=1703788942 instance=ExtResource("8_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.477762, 5.9604645e-08, -11.812619)
 
 [node name="Goal" type="Node3D" parent="." unique_id=1857142781]
 
@@ -234,3 +303,11 @@ transform = Transform3D(0.15, 0, 0, 0, 2.5, 0, 0, 0, 0.15, 3.5, 1.25, -8)
 mesh = SubResource("BoxMesh_0xm2m")
 
 [node name="Net" type="MeshInstance3D" parent="Goal" unique_id=122074783]
+
+[node name="PlanetManager" type="Node" parent="." unique_id=873336741]
+script = ExtResource("8_5vw27")
+GroundPath = NodePath("../Field")
+WorldEnvironmentPath = NodePath("../WorldEnvironment")
+MountainPaths = Array[NodePath]([NodePath("../Background/Mountains/Mountain1"), NodePath("../Background/Mountains/Mountain2"), NodePath("../Background/Mountains/Mountain3"), NodePath("../Background/Mountains/Mountain4"), NodePath("../Background/Mountains/Mountain5"), NodePath("../Background/Mountains/Mountain6"), NodePath("../Background/Mountains/Mountain7"), NodePath("../Background/Mountains/Mountain8")])
+GravityControllerPath = NodePath("../CanvasLayer/GravityPanel")
+EarthObjectsPath = NodePath("../Background/PlanetObjects/EarthObjects")
