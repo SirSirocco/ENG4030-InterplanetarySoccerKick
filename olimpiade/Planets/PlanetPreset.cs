@@ -56,10 +56,10 @@ public sealed class PlanetPreset
 			PlanetType.Jupiter => new PlanetPreset
 			{
 				Name = "Júpiter",
-				GroundColor = new Color("#416B80"),
-				SkyTopColor = new Color("#392C65"),
-				SkyHorizonColor = new Color("#A65EAA"),
-				MountainColor = new Color("#514477"),
+				GroundColor = new Color("#17191D"),
+				SkyTopColor = new Color("#302B35"),
+				SkyHorizonColor = new Color("#C47B55"),
+				MountainColor = new Color("#8B5945"),
 				Gravity = 24.79f
 			},
 

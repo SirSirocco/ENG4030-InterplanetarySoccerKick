@@ -5,6 +5,9 @@ public partial class BallKick : MeshInstance3D
 	private Vector3 startPosition;
 	private Vector3 velocity;
 	
+	private Basis startBasis;
+	private float ballRadius = 0.5f;
+	
 	private PhysicsSettings physicsSettings;
 	private BallPhysics ballPhysics;
 
@@ -56,6 +59,15 @@ public partial class BallKick : MeshInstance3D
 		groundCollisionHandler = new GroundCollisionHandler(physicsSettings);
 		
 		startPosition = GlobalPosition;
+		
+		startBasis = GlobalBasis;
+
+		if (Mesh is SphereMesh sphereMesh)
+		{
+			float globalScaleX = GlobalTransform.Basis.X.Length();
+
+			ballRadius = sphereMesh.Radius * globalScaleX;
+		}
 
 		ChargeBar = GetNode<ProgressBar>(
             "../CanvasLayer/ChargeBar"
@@ -191,6 +203,7 @@ public partial class BallKick : MeshInstance3D
 		);
 
 		GlobalPosition = ballPosition;
+		ApplyRollingRotation(dt);
 
 		// Verificar chão
 		ballPosition = GlobalPosition;
@@ -285,6 +298,7 @@ public partial class BallKick : MeshInstance3D
 	private void ResetBall()
 	{
 		GlobalPosition = startPosition;
+		GlobalBasis = startBasis;
 		velocity = Vector3.Zero;
 
 		isMoving = false;
@@ -302,6 +316,33 @@ public partial class BallKick : MeshInstance3D
 		
 		groundCollisionHandler.Reset();
 	}
+	
+	
+	private void ApplyRollingRotation(float delta)
+	{
+		// Considera somente o movimento horizontal.
+		Vector3 horizontalVelocity = new Vector3(
+			velocity.X,
+			0,
+			velocity.Z
+		);
+
+		float speed = horizontalVelocity.Length();
+
+		if (speed < 0.01f || ballRadius <= 0)
+			return;
+
+		// Eixo perpendicular à direção do movimento.
+		Vector3 rotationAxis =
+			Vector3.Up.Cross(horizontalVelocity).Normalized();
+
+		// Distância percorrida / raio = ângulo de rotação.
+		float rotationAngle = (speed / ballRadius) * delta;
+
+		// Aplica a rotação no espaço global.
+		GlobalBasis = new Basis(rotationAxis, rotationAngle) * GlobalBasis;
+	}
+
 	
 	private void OnPythonKickReceived(
 	float impulse,
