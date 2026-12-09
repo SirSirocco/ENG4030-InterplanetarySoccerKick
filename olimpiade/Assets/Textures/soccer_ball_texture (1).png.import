@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6is5e2xuwpn6"
-path.s3tc="res://.godot/imported/MapaUVBolaDeFutebol.png-b3c6c8f8a650aec99cd80ce8ff29be8a.s3tc.ctex"
+uid="uid://dtb0il61b7206"
+path.s3tc="res://.godot/imported/soccer_ball_texture (1).png-9740db0cb4336a8122d66d7a70cffc63.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Textures/MapaUVBolaDeFutebol.png"
-dest_files=["res://.godot/imported/MapaUVBolaDeFutebol.png-b3c6c8f8a650aec99cd80ce8ff29be8a.s3tc.ctex"]
+source_file="res://Assets/Textures/soccer_ball_texture (1).png"
+dest_files=["res://.godot/imported/soccer_ball_texture (1).png-9740db0cb4336a8122d66d7a70cffc63.s3tc.ctex"]
 
 [params]
 

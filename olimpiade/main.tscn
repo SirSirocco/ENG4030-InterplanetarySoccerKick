@@ -12,6 +12,13 @@
 [ext_resource type="PackedScene" uid="uid://coh3iwnw5l4ie" path="res://Assets/Environment/Trees/CommonTree_1.fbx" id="8_kek77"]
 [ext_resource type="Script" uid="uid://c3gwynnkr40d3" path="res://Assets/Environment/Mountains/ProceduralMountains.cs" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://c532fatr4q24h" path="res://Assets/Environment/Lake/ProceduralLake.cs" id="9_efxa6"]
+[ext_resource type="PackedScene" uid="uid://cvwy8hbplp27c" path="res://Assets/Environment/Rocks/Rock_2.fbx" id="11_vivmo"]
+[ext_resource type="PackedScene" uid="uid://c1gcfcstft8tg" path="res://Assets/Environment/Rocks/Rock_3.fbx" id="12_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://b13gira37scaa" path="res://Assets/Environment/Rocks/Rock_7.fbx" id="13_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://cc2lmuksgqts1" path="res://Assets/Environment/Rocks/Rock_5.fbx" id="15_074og"]
+[ext_resource type="PackedScene" uid="uid://c8ydkgke5vjin" path="res://Assets/Environment/Rocks/Rock_Snow_1.fbx" id="15_yaehf"]
+[ext_resource type="Texture2D" uid="uid://cc10ve0yd1grg" path="res://Assets/Textures/earth_texture.png" id="17_074og"]
+[ext_resource type="Script" uid="uid://bxupyigr6r607" path="res://Planets/StarSystem.cs" id="19_cegan"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_top_color = Color(0.38431373, 0.45490196, 0.54901963, 1)
@@ -33,6 +40,8 @@ albedo_color = Color(0.22352941, 0.53333336, 0.26666668, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_q28fh"]
 lightmap_size_hint = Vector2i(17, 9)
+radius = 0.15
+height = 0.3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
 albedo_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
@@ -111,10 +120,10 @@ radial_segments = 9
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_efxa6"]
 material = SubResource("StandardMaterial3D_0sqbk")
-top_radius = 10.0
-bottom_radius = 76.1
-height = 22.0
-radial_segments = 6
+top_radius = 20.0
+bottom_radius = 96.2
+height = 20.26
+radial_segments = 9
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_w48qg"]
 material = SubResource("StandardMaterial3D_0sqbk")
@@ -123,17 +132,73 @@ bottom_radius = 12.0
 height = 4.0
 radial_segments = 6
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_074og"]
+material = SubResource("StandardMaterial3D_0sqbk")
+top_radius = 20.0
+bottom_radius = 96.2
+height = 18.55
+radial_segments = 9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cegan"]
+material = SubResource("StandardMaterial3D_0sqbk")
+top_radius = 20.0
+bottom_radius = 105.91
+height = 23.195
+radial_segments = 9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_82xsv"]
+material = SubResource("StandardMaterial3D_0sqbk")
+top_radius = 20.0
+bottom_radius = 109.515
+height = 18.56
+radial_segments = 9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_getpj"]
+material = SubResource("StandardMaterial3D_0sqbk")
+top_radius = 5.659
+bottom_radius = 28.682
+height = 11.196
+radial_segments = 9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yaehf"]
+material = SubResource("StandardMaterial3D_0sqbk")
+top_radius = 5.649
+bottom_radius = 19.817
+height = 4.701
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ryguw"]
+material = SubResource("StandardMaterial3D_0sqbk")
+top_radius = 40.93
+bottom_radius = 63.178
+height = 9.376
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cegan"]
+albedo_texture = ExtResource("17_074og")
+roughness = 0.85
+backlight_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_0sqbk"]
+material = SubResource("StandardMaterial3D_cegan")
+radius = 20.0
+height = 40.0
+
 [sub_resource type="BoxMesh" id="BoxMesh_q28fh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_df7u4"]
-size = Vector3(20, 0.04, 0.15)
+[sub_resource type="BoxMesh" id="BoxMesh_ycdy4"]
+size = Vector3(30, 0.04, 0.15)
 
 [sub_resource type="BoxMesh" id="BoxMesh_efxa6"]
 size = Vector3(10, 0.04, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_df7u4"]
+size = Vector3(20, 0.04, 0.15)
 
 [sub_resource type="BoxMesh" id="BoxMesh_dg77c"]
 size = Vector3(5, 0.04, 0.15)
@@ -284,6 +349,7 @@ script = ExtResource("6_7mycd")
 [node name="PlanetObjects" type="Node3D" parent="Environment" unique_id=1894941651]
 
 [node name="EarthObjects" type="Node3D" parent="Environment/PlanetObjects" unique_id=449919073]
+visible = false
 
 [node name="Trees" type="Node3D" parent="Environment/PlanetObjects/EarthObjects" unique_id=2017865517]
 
@@ -343,9 +409,79 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.93, 0.2, -33.734)
 mesh = SubResource("PlaneMesh_efxa6")
 script = ExtResource("9_efxa6")
 
+[node name="MarsObjects" type="Node3D" parent="Environment/PlanetObjects" unique_id=980364545]
+visible = false
+
+[node name="Rocks" type="Node3D" parent="Environment/PlanetObjects/MarsObjects" unique_id=1231408384]
+
+[node name="Rock1" parent="Environment/PlanetObjects/MarsObjects/Rocks" unique_id=756486774 instance=ExtResource("11_vivmo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.740647, -0.25967503, -4.037294)
+
+[node name="Rock2" parent="Environment/PlanetObjects/MarsObjects/Rocks" unique_id=967429119 instance=ExtResource("11_vivmo")]
+transform = Transform3D(-0.010321835, 0, -0.9999467, 0, 1, 0, 0.9999467, 0, -0.010321835, -11.880726, 0.15903425, -12.996929)
+
+[node name="Rock3" parent="Environment/PlanetObjects/MarsObjects/Rocks" unique_id=1473730356 instance=ExtResource("12_2cqfq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.609085, -0.07765198, -13.409161)
+
+[node name="Rock4" parent="Environment/PlanetObjects/MarsObjects/Rocks" unique_id=28924063 instance=ExtResource("11_vivmo")]
+transform = Transform3D(-0.9950753, 0, 0.099123135, 0, 1, 0, -0.099123135, 0, -0.9950753, 12.339607, 0.15903425, -6.403847)
+
+[node name="Rock5" parent="Environment/PlanetObjects/MarsObjects/Rocks" unique_id=74807309 instance=ExtResource("12_2cqfq")]
+transform = Transform3D(-0.08884684, 0, -0.9960453, 0, 1, 0, 0.9960453, 0, -0.08884684, 12.726074, -0.07765198, -6.0966554)
+
+[node name="Rock6" parent="Environment/PlanetObjects/MarsObjects/Rocks" unique_id=396074278 instance=ExtResource("13_2cqfq")]
+transform = Transform3D(0.87994236, 0, 0.47508076, 0, 1, 0, -0.47508076, 0, 0.87994236, 2.1681643, 9.536743e-07, -22.101257)
+
+[node name="Rock7" parent="Environment/PlanetObjects/MarsObjects/Rocks" unique_id=196758618 instance=ExtResource("13_2cqfq")]
+transform = Transform3D(-0.36144724, 0, -0.9323927, 0, 1, 0, 0.9323927, 0, -0.36144724, 1.5799532, 9.536743e-07, -22.704002)
+
+[node name="Rock8" parent="Environment/PlanetObjects/MarsObjects/Rocks" unique_id=903653183 instance=ExtResource("11_vivmo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8875523, -0.25967503, -18.98399)
+
+[node name="Rock_Snow_1" parent="Environment/PlanetObjects/MarsObjects/Rocks" unique_id=1335421474 instance=ExtResource("15_yaehf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2599163, 2.3841858e-07, 2.1010513)
+
+[node name="MoonObjects" type="Node3D" parent="Environment/PlanetObjects" unique_id=102452223]
+
+[node name="Rocks" type="Node3D" parent="Environment/PlanetObjects/MoonObjects" unique_id=1723361155]
+transform = Transform3D(-0.0049534077, 0, 0.9999877, 0, 1, 0, -0.9999877, 0, -0.0049534077, 10.327568, 0, -12.104948)
+
+[node name="Rock1" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=227729360 instance=ExtResource("11_vivmo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.740647, -0.25967503, -4.037294)
+
+[node name="Rock2" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=1970789773 instance=ExtResource("11_vivmo")]
+transform = Transform3D(-0.010321835, 0, -0.9999467, 0, 1, 0, 0.9999467, 0, -0.010321835, -11.880726, 0.15903425, -12.996929)
+
+[node name="Rock3" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=1778818259 instance=ExtResource("12_2cqfq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.609085, -0.07765198, -13.409161)
+
+[node name="Rock4" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=1985553704 instance=ExtResource("11_vivmo")]
+transform = Transform3D(-0.9950753, 0, 0.099123135, 0, 1, 0, -0.099123135, 0, -0.9950753, 12.339607, 0.15903425, -6.403847)
+
+[node name="Rock5" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=155986556 instance=ExtResource("12_2cqfq")]
+transform = Transform3D(-0.08884684, 0, -0.9960453, 0, 1, 0, 0.9960453, 0, -0.08884684, 12.726074, -0.07765198, -6.0966554)
+
+[node name="Rock6" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=1435486112 instance=ExtResource("13_2cqfq")]
+transform = Transform3D(0.87994236, 0, 0.47508076, 0, 1, 0, -0.47508076, 0, 0.87994236, 2.1681643, 9.536743e-07, -22.101257)
+
+[node name="Rock7" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=2140330537 instance=ExtResource("13_2cqfq")]
+transform = Transform3D(-0.36144724, 0, -0.9323927, 0, 1, 0, 0.9323927, 0, -0.36144724, 1.5799532, 9.536743e-07, -22.704002)
+
+[node name="Rock8" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=787704071 instance=ExtResource("11_vivmo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8875523, -0.25967503, -18.98399)
+
+[node name="Rock9" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=1413912351 instance=ExtResource("15_074og")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5200033, 0, -14.9502945)
+
+[node name="Rock10" parent="Environment/PlanetObjects/MoonObjects/Rocks" unique_id=1818019414 instance=ExtResource("15_074og")]
+transform = Transform3D(0.34620458, 0, -0.93815905, 0, 1, 0, 0.93815905, 0, 0.34620458, 3.9708176, 0, -4.2817144)
+
+[node name="JupiterObjects" type="Node3D" parent="Environment/PlanetObjects" unique_id=2032084877]
+
 [node name="PlanetEnvironments" type="Node3D" parent="Environment" unique_id=1706117861]
 
 [node name="EarthEnvironment" type="Node3D" parent="Environment/PlanetEnvironments" unique_id=304362982]
+visible = false
 
 [node name="Mountains" type="Node3D" parent="Environment/PlanetEnvironments/EarthEnvironment" unique_id=1738795009]
 
@@ -393,6 +529,90 @@ mesh = SubResource("CylinderMesh_efxa6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.16973, 0, -33.19049)
 mesh = SubResource("CylinderMesh_w48qg")
 
+[node name="MarsEnvironment" type="Node3D" parent="Environment/PlanetEnvironments" unique_id=186696223]
+visible = false
+
+[node name="Mountains" type="Node3D" parent="Environment/PlanetEnvironments/MarsEnvironment" unique_id=197079146]
+
+[node name="Mountain1" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MarsEnvironment/Mountains" unique_id=1345877181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.705, -49.842552, 0, -167.31142)
+mesh = SubResource("CylinderMesh_efxa6")
+
+[node name="Mountain2" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MarsEnvironment/Mountains" unique_id=1910689839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.705, 34.19628, 0, -189.26843)
+mesh = SubResource("CylinderMesh_074og")
+
+[node name="Mountain3" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MarsEnvironment/Mountains" unique_id=1462357194]
+transform = Transform3D(0.7283643, 0, -0.48305905, 0, 1, 0, 0.68519014, 0, 0.5134968, 80.227005, 0, -270.10718)
+mesh = SubResource("CylinderMesh_cegan")
+
+[node name="Mountain4" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MarsEnvironment/Mountains" unique_id=307507104]
+transform = Transform3D(0.7283643, 0, -0.48305905, 0, 1, 0, 0.68519014, 0, 0.5134968, 156.48264, 0, -228.5173)
+mesh = SubResource("CylinderMesh_82xsv")
+
+[node name="Mountain5" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MarsEnvironment/Mountains" unique_id=357468594]
+transform = Transform3D(0.7283643, 0, -0.48305905, 0, 1, 0, 0.68519014, 0, 0.5134968, 52.157127, 0, -50.928947)
+mesh = SubResource("CylinderMesh_getpj")
+
+[node name="Mountain6" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MarsEnvironment/Mountains" unique_id=451924043]
+transform = Transform3D(0.7283643, 0, -0.48305905, 0, 1, 0, 0.68519014, 0, 0.5134968, 3.0002174, 0, -59.705147)
+mesh = SubResource("CylinderMesh_yaehf")
+
+[node name="Mountain7" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MarsEnvironment/Mountains" unique_id=261661067]
+transform = Transform3D(0.7283643, 0, -0.48305905, 0, 1, 0, 0.68519014, 0, 0.5134968, -83.51311, 0, -79.80317)
+mesh = SubResource("CylinderMesh_ryguw")
+
+[node name="MoonEnvironment" type="Node3D" parent="Environment/PlanetEnvironments" unique_id=996352419]
+
+[node name="Mountains" type="Node3D" parent="Environment/PlanetEnvironments/MoonEnvironment" unique_id=549018668]
+transform = Transform3D(-0.62668073, 0, -0.77927613, 0, 1, 0, 0.77927613, 0, -0.62668073, -66.06812, 0, -127.07392)
+
+[node name="Mountain1" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=1241704723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.193077, 0, -82.09386)
+mesh = SubResource("CylinderMesh_7mycd")
+
+[node name="Mountain2" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=1757729025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.776506, 0, -59.671127)
+mesh = SubResource("CylinderMesh_272bh")
+
+[node name="Mountain3" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=1528450825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.775059, 0, -44.4072)
+mesh = SubResource("CylinderMesh_5vw27")
+
+[node name="Mountain4" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=2118733076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.788034, 0, -28.776665)
+mesh = SubResource("CylinderMesh_q28fh")
+
+[node name="Mountain5" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=1440511679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8897533, 0, -49.19973)
+mesh = SubResource("CylinderMesh_dg77c")
+
+[node name="Mountain6" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=1144671508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.262627, 0, -55.455173)
+mesh = SubResource("CylinderMesh_ycdy4")
+
+[node name="Mountain7" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=634267406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.573175, 0, -59.151108)
+mesh = SubResource("CylinderMesh_kek77")
+
+[node name="Mountain8" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=268359929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.04777, 0, -92.13755)
+mesh = SubResource("CylinderMesh_4c57u")
+
+[node name="Mountain9" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=335115964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.015694, 0, -137.57716)
+mesh = SubResource("CylinderMesh_efxa6")
+
+[node name="Mountain10" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=693787685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.16973, 0, -33.19049)
+mesh = SubResource("CylinderMesh_w48qg")
+
+[node name="SpaceEarth" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment" unique_id=959602813]
+transform = Transform3D(-0.57936776, -0.79918647, 0.16010635, -0.53789896, 0.5224849, 0.6615696, -0.61237055, 0.29717106, -0.73259246, 50.454826, 56.40107, -142.48062)
+mesh = SubResource("SphereMesh_0sqbk")
+
+[node name="JupiterEnvironment" type="Node3D" parent="Environment/PlanetEnvironments" unique_id=904355270]
+
 [node name="Goal" type="Node3D" parent="." unique_id=1857142781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 
@@ -414,26 +634,28 @@ mesh = SubResource("BoxMesh_0xm2m")
 script = ExtResource("8_5vw27")
 GroundPath = NodePath("../Field")
 WorldEnvironmentPath = NodePath("../WorldEnvironment")
-MountainPaths = Array[NodePath]([NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain1"), NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain2"), NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain3"), NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain4"), NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain5"), NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain6"), NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain7"), NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain8"), NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain9"), NodePath("../Environment/PlanetEnvironments/EarthEnvironment/Mountains/Mountain10")])
 GravityControllerPath = NodePath("../CanvasLayer/GravityPanel")
-EarthObjectsPath = NodePath("../Environment/PlanetObjects/EarthObjects")
+PlanetObjectsPath = NodePath("../Environment/PlanetObjects")
+PlanetEnvironmentsPath = NodePath("../Environment/PlanetEnvironments")
+StarSystemPath = NodePath("../StarSystem")
+AirResistanceControllerPath = NodePath("../CanvasLayer/AirResistancePanel")
 
 [node name="GroundLines" type="Node3D" parent="." unique_id=313472718]
 
 [node name="GoalLine" type="MeshInstance3D" parent="GroundLines" unique_id=624075157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -8)
-mesh = SubResource("BoxMesh_df7u4")
+mesh = SubResource("BoxMesh_ycdy4")
 
-[node name="GoalLine2" type="MeshInstance3D" parent="GroundLines" unique_id=228372754]
+[node name="FrontGoalLine" type="MeshInstance3D" parent="GroundLines" unique_id=228372754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -3)
 mesh = SubResource("BoxMesh_efxa6")
 
 [node name="RightLine" type="MeshInstance3D" parent="GroundLines" unique_id=205626908]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 0.08, 2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 0.08, 2)
 mesh = SubResource("BoxMesh_df7u4")
 
 [node name="LeftLine" type="MeshInstance3D" parent="GroundLines" unique_id=778957920]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 0.08, 2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15, 0.08, 2)
 mesh = SubResource("BoxMesh_df7u4")
 
 [node name="RightGoalLine" type="MeshInstance3D" parent="GroundLines" unique_id=1187530642]
@@ -443,3 +665,6 @@ mesh = SubResource("BoxMesh_dg77c")
 [node name="LeftGoalLine" type="MeshInstance3D" parent="GroundLines" unique_id=1958611487]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0.08, -5.5)
 mesh = SubResource("BoxMesh_dg77c")
+
+[node name="StarSystem" type="Node3D" parent="." unique_id=1715986668]
+script = ExtResource("19_cegan")

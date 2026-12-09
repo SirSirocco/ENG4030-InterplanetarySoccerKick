@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqyioh3i6kt0y"
-path.s3tc="res://.godot/imported/soccer_ball_uv_texture.png-e40ca62eec1794caf13245684095e8ea.s3tc.ctex"
+uid="uid://cc10ve0yd1grg"
+path.s3tc="res://.godot/imported/earth_texture.png-04528917520a8f702d7b5a5552ea7225.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Textures/soccer_ball_uv_texture.png"
-dest_files=["res://.godot/imported/soccer_ball_uv_texture.png-e40ca62eec1794caf13245684095e8ea.s3tc.ctex"]
+source_file="res://Assets/Textures/earth_texture.png"
+dest_files=["res://.godot/imported/earth_texture.png-04528917520a8f702d7b5a5552ea7225.s3tc.ctex"]
 
 [params]
 

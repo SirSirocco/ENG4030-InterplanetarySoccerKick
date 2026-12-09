@@ -8,7 +8,7 @@ public class CollisionHandler
 	
 	private readonly PhysicsSettings settings;
 
-	private const float BallRadius = 0.5f;
+	private const float BallRadius = 0.15f;
 
 	public CollisionHandler(
 		MeshInstance3D left,

@@ -6,7 +6,7 @@ public partial class BallKick : MeshInstance3D
 	private Vector3 velocity;
 	
 	private Basis startBasis;
-	private float ballRadius = 0.5f;
+	private float ballRadius = 0.15f;
 	
 	private PhysicsSettings physicsSettings;
 	private BallPhysics ballPhysics;

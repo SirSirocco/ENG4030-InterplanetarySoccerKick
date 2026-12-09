@@ -45,4 +45,9 @@ public partial class AirResistanceUIController : PanelContainer
 		resistanceLabel.Text =
 			$"Intensidade: {value:F2}";
 	}
+	
+	public void SetIntensityFromPreset(float intensity)
+	{
+		resistanceSlider.Value = intensity;
+	}
 }
