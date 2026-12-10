@@ -1,3 +1,4 @@
+
 using Godot;
 using System.Collections.Generic;
 
@@ -8,13 +9,15 @@ public partial class TrajectoryRenderer
 	private StandardMaterial3D trajectoryMaterial;
 
 	private List<Vector3> trajectoryPoints = new();
+	private List<float> timeStamps = new();
 
 	private const float MinPointDistance = 0.05f;
+
+	private float elapsedTime = 0f;
 
 	public TrajectoryRenderer(MeshInstance3D line)
 	{
 		trajectoryLine = line;
-
 		trajectoryMesh = new ImmediateMesh();
 
 		trajectoryMaterial = new StandardMaterial3D
@@ -26,24 +29,36 @@ public partial class TrajectoryRenderer
 		trajectoryLine.Mesh = trajectoryMesh;
 	}
 
-	public void AddPoint(Vector3 position)
+	public void AddPoint(Vector3 position, float deltaTime)
 	{
+		// O tempo avança mesmo quando não guardamos a posição.
+		elapsedTime += deltaTime;
+
 		if (trajectoryPoints.Count > 0)
 		{
-			Vector3 lastPoint =
-				trajectoryPoints[trajectoryPoints.Count - 1];
+			Vector3 lastPoint = trajectoryPoints[^1];
 
 			if (position.DistanceTo(lastPoint) < MinPointDistance)
 				return;
 		}
 
 		trajectoryPoints.Add(position);
+
+		// O primeiro ponto representa o instante inicial.
+		timeStamps.Add(
+			trajectoryPoints.Count == 1 ? 0f : elapsedTime
+		);
+
 		UpdateTrajectory();
 	}
 
 	public void Clear()
 	{
 		trajectoryPoints.Clear();
+		timeStamps.Clear();
+
+		elapsedTime = 0f;
+
 		trajectoryMesh.ClearSurfaces();
 	}
 
@@ -66,5 +81,15 @@ public partial class TrajectoryRenderer
 		}
 
 		trajectoryMesh.SurfaceEnd();
+	}
+
+	public List<Vector3> GetTrajectoryPoints()
+	{
+		return trajectoryPoints;
+	}
+
+	public List<float> GetTimeStamps()
+	{
+		return timeStamps;
 	}
 }

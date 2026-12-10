@@ -5,6 +5,9 @@ public partial class BallKick : MeshInstance3D
 	private Vector3 startPosition;
 	private Vector3 velocity;
 	
+	private Basis startBasis;
+	private float ballRadius = 0.15f;
+	
 	private PhysicsSettings physicsSettings;
 	private BallPhysics ballPhysics;
 
@@ -22,6 +25,8 @@ public partial class BallKick : MeshInstance3D
 	private AirResistanceModel airResistanceModel;
 	
 	private TrajectoryRenderer trajectoryRenderer;
+	
+	private ExportTrajectory trajectoryExporter;
 	
 	private KickController kickController;
 	private AimController aimController;
@@ -54,6 +59,15 @@ public partial class BallKick : MeshInstance3D
 		groundCollisionHandler = new GroundCollisionHandler(physicsSettings);
 		
 		startPosition = GlobalPosition;
+		
+		startBasis = GlobalBasis;
+
+		if (Mesh is SphereMesh sphereMesh)
+		{
+			float globalScaleX = GlobalTransform.Basis.X.Length();
+
+			ballRadius = sphereMesh.Radius * globalScaleX;
+		}
 
 		ChargeBar = GetNode<ProgressBar>(
             "../CanvasLayer/ChargeBar"
@@ -62,11 +76,11 @@ public partial class BallKick : MeshInstance3D
 		ChargeBar.Value = 0;
 		ChargeBar.Visible = false;
 
-		MeshInstance3D leftBar = GetNode<MeshInstance3D>("../LeftBar");
+		MeshInstance3D leftBar = GetNode<MeshInstance3D>("../Goal/LeftBar");
 
-		MeshInstance3D rightBar = GetNode<MeshInstance3D>("../RightBar");
+		MeshInstance3D rightBar = GetNode<MeshInstance3D>("../Goal/RightBar");
 
-		MeshInstance3D highBar = GetNode<MeshInstance3D>("../HighBar");
+		MeshInstance3D highBar = GetNode<MeshInstance3D>("../Goal/HighBar");
 
 		collisionHandler = new CollisionHandler(
 			leftBar,
@@ -87,6 +101,9 @@ public partial class BallKick : MeshInstance3D
 		MeshInstance3D trajectoryLine = GetNode<MeshInstance3D>("../TrajectoryLine");
 
 		trajectoryRenderer = new TrajectoryRenderer(trajectoryLine);
+		
+		trajectoryExporter = GetNode<ExportTrajectory>("../ExportTrajectory");
+		trajectoryExporter.SetTrajectoryRenderer(trajectoryRenderer);
 	}
 
 	public override void _Process(double delta)
@@ -175,7 +192,7 @@ public partial class BallKick : MeshInstance3D
 		);
 		
 		// Adicionar ponto para trajetória desenhada
-		trajectoryRenderer.AddPoint(GlobalPosition);
+		trajectoryRenderer.AddPoint(GlobalPosition, dt);
 
 		// Verificar colisão com as traves
 		Vector3 ballPosition = GlobalPosition;
@@ -186,6 +203,7 @@ public partial class BallKick : MeshInstance3D
 		);
 
 		GlobalPosition = ballPosition;
+		ApplyRollingRotation(dt);
 
 		// Verificar chão
 		ballPosition = GlobalPosition;
@@ -201,6 +219,9 @@ public partial class BallKick : MeshInstance3D
 		if (shouldStop)
 		{
 			isMoving = false;
+			
+			trajectoryExporter.SaveCSV();
+			
 			aimController.SetAimVisible(true);
 			aimController.SetCharge(0f);
 			aimController.ResetAim();
@@ -228,7 +249,7 @@ public partial class BallKick : MeshInstance3D
 		);
 
 		trajectoryRenderer.Clear();
-		trajectoryRenderer.AddPoint(GlobalPosition);
+		trajectoryRenderer.AddPoint(GlobalPosition, 0f);
 
 		isMoving = true;
 		
@@ -250,7 +271,7 @@ public partial class BallKick : MeshInstance3D
 		velocity = kickController.CalculateKickVelocity(data, out speed);
 
 		trajectoryRenderer.Clear();
-		trajectoryRenderer.AddPoint(GlobalPosition);
+		trajectoryRenderer.AddPoint(GlobalPosition, 0f);
 
 		isMoving = true;
 
@@ -277,6 +298,7 @@ public partial class BallKick : MeshInstance3D
 	private void ResetBall()
 	{
 		GlobalPosition = startPosition;
+		GlobalBasis = startBasis;
 		velocity = Vector3.Zero;
 
 		isMoving = false;
@@ -294,6 +316,33 @@ public partial class BallKick : MeshInstance3D
 		
 		groundCollisionHandler.Reset();
 	}
+	
+	
+	private void ApplyRollingRotation(float delta)
+	{
+		// Considera somente o movimento horizontal.
+		Vector3 horizontalVelocity = new Vector3(
+			velocity.X,
+			0,
+			velocity.Z
+		);
+
+		float speed = horizontalVelocity.Length();
+
+		if (speed < 0.01f || ballRadius <= 0)
+			return;
+
+		// Eixo perpendicular à direção do movimento.
+		Vector3 rotationAxis =
+			Vector3.Up.Cross(horizontalVelocity).Normalized();
+
+		// Distância percorrida / raio = ângulo de rotação.
+		float rotationAngle = (speed / ballRadius) * delta;
+
+		// Aplica a rotação no espaço global.
+		GlobalBasis = new Basis(rotationAxis, rotationAngle) * GlobalBasis;
+	}
+
 	
 	private void OnPythonKickReceived(
 	float impulse,
