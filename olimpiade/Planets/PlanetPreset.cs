@@ -28,8 +28,8 @@ public sealed class PlanetPreset
 			{
 				Name = "Terra",
 				GroundColor = new Color("#78905B"),
-				SkyTopColor = new Color("#34466D"),
-				SkyHorizonColor = new Color("#E58B70"),
+				SkyTopColor = new Color("#438FD0"),
+				SkyHorizonColor = new Color("#A9D8ED"),
 				MountainColor = new Color("#526B48"),
 				Gravity = 9.81f,
 				AirResistance = 1.00f

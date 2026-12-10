@@ -9,11 +9,11 @@ public partial class StarSystem : Node3D
 	[Export] public Vector2 MoonEarthScreenPosition { get; set; } = new(0.55f, 0.30f);
 	[Export] public float MarsSunRadius { get; set; } = 0.95f;
 	[Export] public float MoonEarthRadius { get; set; } = 1.65f;
-	[Export] public float EarthSunRadius { get; set; } = 1.5f;
+	[Export] public float EarthSunRadius { get; set; } = 4.0f;
 
 	[Export] public Vector2 EarthSunScreenPosition { get; set; }
-		= new Vector2(0.15f, 0.42f);
-
+	= new Vector2(0.08f, 0.55f);
+	
 	private Camera3D _camera;
 	private Node3D _root;
 	private MultiMeshInstance3D _stars;
@@ -213,20 +213,40 @@ public partial class StarSystem : Node3D
 	
 	private void CreateEarthSun()
 	{
-		var sunColor = new Color(1.0f, 0.67f, 0.30f);
+		float sunDistance = 65.0f;
+
+		// Calcula o enquadramento real da câmera nessa distância.
+		float halfHeight = sunDistance *
+			Mathf.Tan(Mathf.DegToRad(_camera.Fov * 0.5f));
+
+		Vector2 viewport = GetViewport().GetVisibleRect().Size;
+
+		float halfWidth = halfHeight *
+			viewport.X / Mathf.Max(viewport.Y, 1.0f);
+
+		// Posição relativa à tela.
+		Vector3 sunPosition = new Vector3(
+			EarthSunScreenPosition.X * halfWidth,
+			EarthSunScreenPosition.Y * halfHeight,
+			-sunDistance
+		);
+
+		var sunColor = new Color("#FFF0B0");
 
 		_earthSun = new MeshInstance3D
 		{
 			Name = "EarthSun",
+
 			Mesh = new SphereMesh
 			{
 				Radius = 1.0f,
 				Height = 2.0f,
-				RadialSegments = 24,
-				Rings = 12,
-				Material = Emissive(sunColor, 2.2f)
+				RadialSegments = 32,
+				Rings = 16,
+				Material = Emissive(sunColor, 2.0f)
 			},
-			Position = ScreenPos(EarthSunScreenPosition),
+
+			Position = sunPosition,
 			Scale = Vector3.One * EarthSunRadius
 		};
 
@@ -235,27 +255,33 @@ public partial class StarSystem : Node3D
 		_earthSunHalo = new MeshInstance3D
 		{
 			Name = "EarthSunHalo",
+
 			Mesh = new SphereMesh
 			{
 				Radius = 1.0f,
 				Height = 2.0f,
-				RadialSegments = 20,
-				Rings = 10,
+				RadialSegments = 24,
+				Rings = 12,
 				Material = new StandardMaterial3D
 				{
-					AlbedoColor = new Color(1.0f, 0.48f, 0.16f, 0.18f),
+					AlbedoColor = new Color(1.0f, 0.82f, 0.48f, 0.16f),
 					ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
 					Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
 					EmissionEnabled = true,
-					Emission = new Color(1.0f, 0.35f, 0.08f),
-					EmissionEnergyMultiplier = 0.5f
+					Emission = new Color(1.0f, 0.72f, 0.32f),
+					EmissionEnergyMultiplier = 0.7f
 				}
 			},
-			Position = _earthSun.Position,
-			Scale = Vector3.One * EarthSunRadius * 1.8f
+
+			Position = sunPosition,
+			Scale = Vector3.One * EarthSunRadius * 1.5f
 		};
 
 		_root.AddChild(_earthSunHalo);
+
+		GD.Print("Sol criado!");
+		GD.Print("Posição: ", sunPosition);
+		GD.Print("Distância: ", sunDistance);
 	}
 
 	private StandardMaterial3D Emissive(Color color, float energy)

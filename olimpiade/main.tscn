@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://c8ydkgke5vjin" path="res://Assets/Environment/Rocks/Rock_Snow_1.fbx" id="15_yaehf"]
 [ext_resource type="Texture2D" uid="uid://cc10ve0yd1grg" path="res://Assets/Textures/earth_texture.png" id="17_074og"]
 [ext_resource type="Script" uid="uid://bxupyigr6r607" path="res://Planets/StarSystem.cs" id="19_cegan"]
+[ext_resource type="Script" uid="uid://ckcf3lml1gt3l" path="res://Assets/Environment/Clouds/JupiterClouds.cs" id="21_1u8w0"]
+[ext_resource type="Script" uid="uid://cuh2ni5ml8d4s" path="res://Assets/Environment/Clouds/EarthClouds.cs" id="23_d13ii"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_top_color = Color(0.38431373, 0.45490196, 0.54901963, 1)
@@ -61,6 +63,8 @@ bg_color = Color(0.2817978, 0.70843405, 0.18025675, 1)
 [sub_resource type="PrismMesh" id="PrismMesh_df7u4"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_efxa6"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_df7u4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0sqbk"]
 albedo_color = Color(0.12469718, 0.28319523, 0.13526374, 1)
@@ -216,7 +220,7 @@ transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.707106
 light_energy = 2.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=362422443]
-transform = Transform3D(1, 0, 0, 0, 0.9595837, 0.28142348, 0, -0.28142348, 0.9595837, -0.014401317, 2.106249, 6.711375)
+transform = Transform3D(1, 0, 0, 0, 0.9595837, 0.28142348, 0, -0.28142348, 0.9595837, -0.014401317, 1.8272624, 6.711375)
 current = true
 
 [node name="Field" type="MeshInstance3D" parent="." unique_id=2116622232]
@@ -225,7 +229,7 @@ mesh = SubResource("PlaneMesh_0sqbk")
 surface_material_override/0 = SubResource("StandardMaterial3D_ig7tw")
 
 [node name="Ball" type="MeshInstance3D" parent="." unique_id=759800122]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30006444, 5)
 mesh = SubResource("SphereMesh_q28fh")
 script = ExtResource("1_ig7tw")
 
@@ -329,7 +333,7 @@ text = "Ambiente:"
 [node name="TrajectoryLine" type="MeshInstance3D" parent="." unique_id=60667058]
 
 [node name="AimArrow" type="Node3D" parent="." unique_id=261851738]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 4.0211315)
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -0.45307982, 4.0211315)
 script = ExtResource("4_lquwl")
 
 [node name="ArrowShaft" type="MeshInstance3D" parent="AimArrow" unique_id=602017841]
@@ -579,6 +583,10 @@ transform = Transform3D(0.34620458, 0, -0.93815905, 0, 1, 0, 0.93815905, 0, 0.34
 [node name="JupiterObjects" type="Node3D" parent="Environment/PlanetObjects" unique_id=2032084877]
 visible = false
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/PlanetObjects/JupiterObjects" unique_id=896548827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.33416, 28.03291, -234.05441)
+mesh = SubResource("SphereMesh_df7u4")
+
 [node name="PlanetEnvironments" type="Node3D" parent="Environment" unique_id=1706117861]
 
 [node name="EarthEnvironment" type="Node3D" parent="Environment/PlanetEnvironments" unique_id=304362982]
@@ -719,6 +727,9 @@ mesh = SubResource("SphereMesh_0sqbk")
 [node name="JupiterEnvironment" type="Node3D" parent="Environment/PlanetEnvironments" unique_id=904355270]
 visible = false
 
+[node name="Atmosphere" type="Node3D" parent="Environment/PlanetEnvironments/JupiterEnvironment" unique_id=465741639]
+script = ExtResource("21_1u8w0")
+
 [node name="Goal" type="Node3D" parent="." unique_id=1857142781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 
@@ -744,6 +755,7 @@ GravityControllerPath = NodePath("../CanvasLayer/GravityPanel")
 PlanetObjectsPath = NodePath("../Environment/PlanetObjects")
 PlanetEnvironmentsPath = NodePath("../Environment/PlanetEnvironments")
 StarSystemPath = NodePath("../StarSystem")
+EarthCloudsPath = NodePath("../EarthClouds")
 AirResistanceControllerPath = NodePath("../CanvasLayer/AirResistancePanel")
 
 [node name="GroundLines" type="Node3D" parent="." unique_id=313472718]
@@ -774,3 +786,6 @@ mesh = SubResource("BoxMesh_dg77c")
 
 [node name="StarSystem" type="Node3D" parent="." unique_id=1715986668]
 script = ExtResource("19_cegan")
+
+[node name="EarthClouds" type="Node3D" parent="." unique_id=965565590]
+script = ExtResource("23_d13ii")

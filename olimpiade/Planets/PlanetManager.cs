@@ -13,6 +13,8 @@ public partial class PlanetManager : Node
 	
 	[Export] public NodePath StarSystemPath { get; set; }
 	
+	[Export] public NodePath EarthCloudsPath { get; set; }
+	
 	[Export] public NodePath AirResistanceControllerPath { get; set; }
 
 	private MeshInstance3D _ground;
@@ -21,6 +23,7 @@ public partial class PlanetManager : Node
 	private Node3D _planetObjects;
 	private Node3D _planetEnvironments;
 	private StarSystem _starSystem;
+	private EarthClouds _earthClouds;
 	private AirResistanceUIController _airResistanceController;
 
 	public override void _Ready()
@@ -35,6 +38,8 @@ public partial class PlanetManager : Node
 		
 		_starSystem = GetNode<StarSystem>(StarSystemPath);
 		
+		_earthClouds = GetNode<EarthClouds>(EarthCloudsPath);
+		
 		_gravityController =
 			GetNode<GravitySliderController>(GravityControllerPath);
 		
@@ -46,7 +51,10 @@ public partial class PlanetManager : Node
 	public void ApplyPreset(PlanetType type)
 	{
 		PlanetPreset preset = PlanetPreset.Get(type);
-
+		
+		// Primeiro, troca os grupos visuais.
+		ApplyPlanetVisibility(type);
+		
 		ApplyGroundColor(preset.GroundColor);
 		ApplyMountainColor(type, preset.MountainColor);
 		ApplySkyColors(preset);
@@ -56,34 +64,35 @@ public partial class PlanetManager : Node
 		
 		_airResistanceController.SetIntensityFromPreset(preset.AirResistance);
 		
-		ApplyPlanetVisibility(type);
-		
 		_starSystem.SetPlanet(type);
+		
+		_earthClouds.SetPlanet(type);
 		
 		GD.Print($"Preset aplicado: {preset.Name}");
 	}
 	
 	private void ApplyPlanetVisibility(PlanetType type)
 	{
-		// Primeiro, esconde todos os grupos existentes.
+		// Esconde todos os grupos de objetos.
 		foreach (Node child in _planetObjects.GetChildren())
 		{
 			if (child is Node3D node)
 				node.Visible = false;
 		}
 
+		// Esconde todos os ambientes.
 		foreach (Node child in _planetEnvironments.GetChildren())
 		{
 			if (child is Node3D node)
 				node.Visible = false;
 		}
 
-		// Depois, mostra apenas os grupos disponíveis.
 		string objectName = type switch
 		{
 			PlanetType.Earth => "EarthObjects",
 			PlanetType.Mars => "MarsObjects",
 			PlanetType.Moon => "MoonObjects",
+			PlanetType.Jupiter => "JupiterObjects",
 			_ => ""
 		};
 
@@ -92,14 +101,33 @@ public partial class PlanetManager : Node
 			PlanetType.Earth => "EarthEnvironment",
 			PlanetType.Mars => "MarsEnvironment",
 			PlanetType.Moon => "MoonEnvironment",
+			PlanetType.Jupiter => "JupiterEnvironment",
 			_ => ""
 		};
 
+		// Ativa os objetos, se existirem.
 		if (objectName != "")
-			_planetObjects.GetNode<Node3D>(objectName).Visible = true;
+		{
+			Node3D objects = _planetObjects.GetNodeOrNull<Node3D>(objectName);
 
+			if (objects != null)
+				objects.Visible = true;
+			else
+				GD.PushWarning($"Grupo de objetos não encontrado: {objectName}");
+		}
+
+		// Ativa o ambiente, se existir.
 		if (environmentName != "")
-			_planetEnvironments.GetNode<Node3D>(environmentName).Visible = true;
+		{
+			Node3D environment = _planetEnvironments.GetNodeOrNull<Node3D>(environmentName);
+
+			if (environment != null)
+				environment.Visible = true;
+			else
+				GD.PushWarning($"Ambiente não encontrado: {environmentName}");
+		}
+
+		GD.Print($"Visibilidade atualizada para: {type}");
 	}
 
 	private void ApplyGroundColor(Color color)
@@ -119,6 +147,7 @@ public partial class PlanetManager : Node
 			PlanetType.Earth => "EarthEnvironment",
 			PlanetType.Mars => "MarsEnvironment",
 			PlanetType.Moon => "MoonEnvironment",
+			PlanetType.Jupiter => "JupiterEnvironment",
 			_ => ""
 		};
 
@@ -126,9 +155,21 @@ public partial class PlanetManager : Node
 			return;
 
 		Node3D selectedEnvironment =
-			_planetEnvironments.GetNode<Node3D>(environmentName);
+			_planetEnvironments.GetNodeOrNull<Node3D>(environmentName);
 
-		Node mountains = selectedEnvironment.GetNode("Mountains");
+		if (selectedEnvironment == null)
+		{
+			GD.PushWarning($"Ambiente não encontrado: {environmentName}");
+			return;
+		}
+
+		Node mountains = selectedEnvironment.GetNodeOrNull("Mountains");
+
+		if (mountains == null)
+		{
+			GD.Print($"O ambiente {environmentName} não possui Mountains. Pulando alteração de cor.");
+			return;
+		}
 
 		ApplyColorRecursively(mountains, color);
 	}
