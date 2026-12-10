@@ -26,3 +26,7 @@ obj/
 **/bin/
 **/obj/
 **/.mono/
+
+# CSV - em qualquer nível do projeto
+**/.translation
+**/.csv

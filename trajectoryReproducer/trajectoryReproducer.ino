@@ -8,7 +8,7 @@
 
 constexpr uint8_t AUX_SERVO_PIN = 10,
                   MAIN_SERVO_PIN = 9;
-constexpr unsigned long SERIAL_BAUD_RATE = 115200,
+constexpr unsigned long SERIAL_BAUD_RATE = 9600,
                         SERIAL_READ_TIMEOUT_MS = 50;
 
 RoboticArm trajectoryReproducer(MAIN_SERVO_PIN, AUX_SERVO_PIN);

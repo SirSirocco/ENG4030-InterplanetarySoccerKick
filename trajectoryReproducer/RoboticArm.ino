@@ -2,7 +2,8 @@
 #include "RoboticArm.h"
 #include "RoboticArm.config.h"
 
-constexpr float auxAngleMax = AUX_ARM_ANGLE_MAX,
+constexpr float auxAngleAdjust = AUX_ARM_ANGLE_ALLIGNED,
+                auxAngleMax = AUX_ARM_ANGLE_MAX,
                 auxAngleMin = AUX_ARM_ANGLE_MIN,
                 cosLimit = 1.0f,
                 l0 = MAIN_ARM_LENGTH,
@@ -58,6 +59,6 @@ void RoboticArm::setMainServo(float theta0Radians)
 
 void RoboticArm::setAuxiliaryServo(float theta1Radians)
 {
-    float auxiliaryAngle = constrain(radiansToDegrees(theta1Radians), auxAngleMin, auxAngleMax);
+    float auxiliaryAngle = constrain(radiansToDegrees(theta1Radians) + auxAngleAdjust, auxAngleMin, auxAngleMax);
     _auxiliaryServo.write(static_cast<int>(roundf(auxiliaryAngle)));
 }
