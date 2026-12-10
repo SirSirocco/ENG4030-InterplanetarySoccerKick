@@ -9,6 +9,10 @@ public partial class StarSystem : Node3D
 	[Export] public Vector2 MoonEarthScreenPosition { get; set; } = new(0.55f, 0.30f);
 	[Export] public float MarsSunRadius { get; set; } = 0.95f;
 	[Export] public float MoonEarthRadius { get; set; } = 1.65f;
+	[Export] public float EarthSunRadius { get; set; } = 1.5f;
+
+	[Export] public Vector2 EarthSunScreenPosition { get; set; }
+		= new Vector2(0.15f, 0.42f);
 
 	private Camera3D _camera;
 	private Node3D _root;
@@ -17,6 +21,8 @@ public partial class StarSystem : Node3D
 	private MeshInstance3D _sunHalo;
 	private MeshInstance3D _earth;
 	private PlanetType _currentPlanet = PlanetType.Earth;
+	private MeshInstance3D _earthSun;
+	private MeshInstance3D _earthSunHalo;
 
 	public override void _Ready()
 	{
@@ -33,6 +39,7 @@ public partial class StarSystem : Node3D
 		CreateStars();
 		CreateSun();
 		CreateEarth();
+		CreateEarthSun();
 		SetPlanet(_currentPlanet);
 	}
 
@@ -43,7 +50,11 @@ public partial class StarSystem : Node3D
 
 		bool mars = planet == PlanetType.Mars;
 		bool moon = planet == PlanetType.Moon;
-
+		bool earth = planet == PlanetType.Earth;
+		
+		_earthSun.Visible = earth;
+		_earthSunHalo.Visible = earth;
+		
 		_stars.Visible = mars || moon;
 		_sun.Visible = mars;
 		_sunHalo.Visible = mars;
@@ -145,43 +156,43 @@ public partial class StarSystem : Node3D
 		var shader = new Shader
 		{
 			Code = @"
-shader_type spatial;
-render_mode unshaded;
+			shader_type spatial;
+			render_mode unshaded;
 
-float hash(vec2 p) {
-    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-}
-float noise2d(vec2 p) {
-    vec2 i = floor(p);
-    vec2 f = fract(p);
-    vec2 u = f * f * (3.0 - 2.0 * f);
-    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
-}
-float fbm(vec2 p) {
-    float v = 0.0;
-    float a = 0.5;
-    for (int i = 0; i < 4; i++) {
-        v += noise2d(p) * a;
-        p *= 2.0;
-        a *= 0.5;
-    }
-    return v;
-}
-void fragment() {
-    vec2 p = vec2(UV.x * 7.0, UV.y * 3.5);
-    float land = smoothstep(0.48, 0.56, fbm(p));
-    float dry = smoothstep(0.58, 0.76, fbm(p * 2.2 + 13.0));
-    vec3 ocean = vec3(0.025, 0.20, 0.62);
-    vec3 green = vec3(0.12, 0.43, 0.18);
-    vec3 desert = vec3(0.48, 0.38, 0.20);
-    vec3 continents = mix(green, desert, dry);
-    vec3 base = mix(ocean, continents, land);
-    float clouds = smoothstep(0.70, 0.82, fbm(p * 3.0 + 29.0)) * 0.55;
-    ALBEDO = mix(base, vec3(0.92, 0.96, 1.0), clouds);
-    EMISSION = ALBEDO * 0.16;
-}
-"
+			float hash(vec2 p) {
+			    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+			}
+			float noise2d(vec2 p) {
+			    vec2 i = floor(p);
+			    vec2 f = fract(p);
+			    vec2 u = f * f * (3.0 - 2.0 * f);
+			    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+			               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+			}
+			float fbm(vec2 p) {
+			    float v = 0.0;
+			    float a = 0.5;
+			    for (int i = 0; i < 4; i++) {
+			        v += noise2d(p) * a;
+			        p *= 2.0;
+			        a *= 0.5;
+			    }
+			    return v;
+			}
+			void fragment() {
+			    vec2 p = vec2(UV.x * 7.0, UV.y * 3.5);
+			    float land = smoothstep(0.48, 0.56, fbm(p));
+			    float dry = smoothstep(0.58, 0.76, fbm(p * 2.2 + 13.0));
+			    vec3 ocean = vec3(0.025, 0.20, 0.62);
+			    vec3 green = vec3(0.12, 0.43, 0.18);
+			    vec3 desert = vec3(0.48, 0.38, 0.20);
+			    vec3 continents = mix(green, desert, dry);
+			    vec3 base = mix(ocean, continents, land);
+			    float clouds = smoothstep(0.70, 0.82, fbm(p * 3.0 + 29.0)) * 0.55;
+			    ALBEDO = mix(base, vec3(0.92, 0.96, 1.0), clouds);
+			    EMISSION = ALBEDO * 0.16;
+			}
+			"
 		};
 
 		_earth = new MeshInstance3D
@@ -198,6 +209,53 @@ void fragment() {
 			RotationDegrees = new Vector3(8.0f, -25.0f, 0.0f)
 		};
 		_root.AddChild(_earth);
+	}
+	
+	private void CreateEarthSun()
+	{
+		var sunColor = new Color(1.0f, 0.67f, 0.30f);
+
+		_earthSun = new MeshInstance3D
+		{
+			Name = "EarthSun",
+			Mesh = new SphereMesh
+			{
+				Radius = 1.0f,
+				Height = 2.0f,
+				RadialSegments = 24,
+				Rings = 12,
+				Material = Emissive(sunColor, 2.2f)
+			},
+			Position = ScreenPos(EarthSunScreenPosition),
+			Scale = Vector3.One * EarthSunRadius
+		};
+
+		_root.AddChild(_earthSun);
+
+		_earthSunHalo = new MeshInstance3D
+		{
+			Name = "EarthSunHalo",
+			Mesh = new SphereMesh
+			{
+				Radius = 1.0f,
+				Height = 2.0f,
+				RadialSegments = 20,
+				Rings = 10,
+				Material = new StandardMaterial3D
+				{
+					AlbedoColor = new Color(1.0f, 0.48f, 0.16f, 0.18f),
+					ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+					Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+					EmissionEnabled = true,
+					Emission = new Color(1.0f, 0.35f, 0.08f),
+					EmissionEnergyMultiplier = 0.5f
+				}
+			},
+			Position = _earthSun.Position,
+			Scale = Vector3.One * EarthSunRadius * 1.8f
+		};
+
+		_root.AddChild(_earthSunHalo);
 	}
 
 	private StandardMaterial3D Emissive(Color color, float energy)

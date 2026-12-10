@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cepfcuyuvynt8"]
 
-[ext_resource type="Texture2D" uid="uid://b0msgwjh65ef8" path="res://Assets/Textures/soccer_ball_uv_texture_v2.png" id="1_dg77c"]
 [ext_resource type="Script" uid="uid://ddfgmn8d5a4qx" path="res://CoreMechanics/BallKick.cs" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://bbabfxpskblak" path="res://Assets/Textures/soccer_ball_real_texture.png" id="1_ryguw"]
 [ext_resource type="Script" uid="uid://d2cfi6u11y1of" path="res://UI/GravitySliderController.cs" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://0y6miftnm5vl" path="res://UI/AirResistanceUIController.cs" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://cumhv51fjlmi" path="res://Planets/PlanetSelector.cs" id="4_272bh"]
@@ -12,9 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://coh3iwnw5l4ie" path="res://Assets/Environment/Trees/CommonTree_1.fbx" id="8_kek77"]
 [ext_resource type="Script" uid="uid://c3gwynnkr40d3" path="res://Assets/Environment/Mountains/ProceduralMountains.cs" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://c532fatr4q24h" path="res://Assets/Environment/Lake/ProceduralLake.cs" id="9_efxa6"]
+[ext_resource type="PackedScene" uid="uid://dc1mfkup73qen" path="res://Assets/Environment/Miscellanious/Plant_1.fbx" id="11_82xsv"]
 [ext_resource type="PackedScene" uid="uid://cvwy8hbplp27c" path="res://Assets/Environment/Rocks/Rock_2.fbx" id="11_vivmo"]
 [ext_resource type="PackedScene" uid="uid://c1gcfcstft8tg" path="res://Assets/Environment/Rocks/Rock_3.fbx" id="12_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://db41gg5a01fwk" path="res://Assets/Environment/Miscellanious/Plant_2.fbx" id="12_ryguw"]
 [ext_resource type="PackedScene" uid="uid://b13gira37scaa" path="res://Assets/Environment/Rocks/Rock_7.fbx" id="13_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://6b27lf8g1fjb" path="res://Assets/Environment/Miscellanious/Plant_3.fbx" id="13_d13ii"]
 [ext_resource type="PackedScene" uid="uid://cc2lmuksgqts1" path="res://Assets/Environment/Rocks/Rock_5.fbx" id="15_074og"]
 [ext_resource type="PackedScene" uid="uid://c8ydkgke5vjin" path="res://Assets/Environment/Rocks/Rock_Snow_1.fbx" id="15_yaehf"]
 [ext_resource type="Texture2D" uid="uid://cc10ve0yd1grg" path="res://Assets/Textures/earth_texture.png" id="17_074og"]
@@ -38,15 +41,15 @@ size = Vector2(50, 50)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
 albedo_color = Color(0.22352941, 0.53333336, 0.26666668, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ryguw"]
+albedo_texture = ExtResource("1_ryguw")
+
 [sub_resource type="SphereMesh" id="SphereMesh_q28fh"]
-lightmap_size_hint = Vector2i(17, 9)
+lightmap_size_hint = Vector2i(6, 4)
+material = SubResource("StandardMaterial3D_ryguw")
+add_uv2 = true
 radius = 0.15
 height = 0.3
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
-albedo_color = Color(0.9607843, 0.9607843, 0.9607843, 1)
-albedo_texture = ExtResource("1_dg77c")
-roughness = 0.75
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
 
@@ -224,7 +227,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ig7tw")
 [node name="Ball" type="MeshInstance3D" parent="." unique_id=759800122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 5)
 mesh = SubResource("SphereMesh_q28fh")
-surface_material_override/0 = SubResource("StandardMaterial3D_0xm2m")
 script = ExtResource("1_ig7tw")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=802702582]
@@ -409,6 +411,104 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.93, 0.2, -33.734)
 mesh = SubResource("PlaneMesh_efxa6")
 script = ExtResource("9_efxa6")
 
+[node name="Plants" type="Node3D" parent="Environment/PlanetObjects/EarthObjects" unique_id=971373406]
+
+[node name="Plant1" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=305385699 instance=ExtResource("11_82xsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.865547, 0, -9.876286)
+
+[node name="Plant2" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=466505179 instance=ExtResource("11_82xsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.64715, 0, -10.404448)
+
+[node name="Plant3" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1129668573 instance=ExtResource("11_82xsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.627499, 0, -10.828236)
+
+[node name="Plant4" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=647082632 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.41288862, 0, -0.9107815, 0, 1, 0, 0.9107815, 0, 0.41288862, 7.0545316, 0, -10.608117)
+
+[node name="Plant5" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=928496361 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.41288862, 0, -0.9107815, 0, 1, 0, 0.9107815, 0, 0.41288862, 8.038634, 0, -9.7164955)
+
+[node name="Plant6" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1950164644 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.41288862, 0, -0.9107815, 0, 1, 0, 0.9107815, 0, 0.41288862, 8.019837, 0, -10.784356)
+
+[node name="Plant7" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1815530009 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.5870723, 0, -0.80953443, 0, 1, 0, 0.80953443, 0, -0.5870723, 9.20521, 0, -9.256697)
+
+[node name="Plant8" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1534679717 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.5870723, 0, -0.80953443, 0, 1, 0, 0.80953443, 0, -0.5870723, 8.917488, 0, -7.960292)
+
+[node name="Plant9" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1416928983 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.5870723, 0, -0.80953443, 0, 1, 0, 0.80953443, 0, -0.5870723, 9.836095, 0, -8.505124)
+
+[node name="Plant10" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=967377949 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.5870723, 0, -0.80953443, 0, 1, 0, 0.80953443, 0, -0.5870723, 7.27293, 0, -8.864796)
+
+[node name="Plant11" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=92465214 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.9953615, 0, -0.09620464, 0, 1, 0, 0.09620464, 0, 0.9953615, -1.8492751, 0, -14.905435)
+
+[node name="Plant12" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=58644224 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.9953615, 0, -0.09620464, 0, 1, 0, 0.09620464, 0, 0.9953615, -0.5857167, 0, -15.3139305)
+
+[node name="Plant13" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=203417020 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.9953615, 0, -0.09620464, 0, 1, 0, 0.09620464, 0, 0.9953615, -1.5207487, 0, -15.830068)
+
+[node name="Plant14" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1647742247 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.40902165, 0, -0.9125246, 0, 1, 0, 0.9125246, 0, 0.40902165, 0.3945015, 0, -16.095905)
+
+[node name="Plant15" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1432862530 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.40902165, 0, -0.9125246, 0, 1, 0, 0.9125246, 0, 0.40902165, 1.3748133, 0, -15.200119)
+
+[node name="Plant16" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=673243042 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.40902165, 0, -0.9125246, 0, 1, 0, 0.9125246, 0, 0.40902165, 1.3605462, 0, -16.26805)
+
+[node name="Plant17" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1755920854 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.40902165, 0, -0.9125246, 0, 1, 0, 0.9125246, 0, 0.40902165, -0.22920956, 0, -14.225538)
+
+[node name="Plant18" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1741717040 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.86746913, 0, -0.4974909, 0, 1, 0, 0.4974909, 0, 0.86746913, 4.3352127, 0, -15.649136)
+
+[node name="Plant19" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=190050339 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.86746913, 0, -0.4974909, 0, 1, 0, 0.4974909, 0, 0.86746913, 5.6548915, 0, -15.501157)
+
+[node name="Plant20" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1679914739 instance=ExtResource("11_82xsv")]
+transform = Transform3D(0.86746913, 0, -0.4974909, 0, 1, 0, 0.4974909, 0, 0.86746913, 5.015299, 0, -16.356495)
+
+[node name="Plant21" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=829776670 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.0029685497, 0, -0.99999565, 0, 1, 0, 0.99999565, 0, -0.0029685497, 6.870132, 0, -15.810191)
+
+[node name="Plant22" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=96757983 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.0029685497, 0, -0.99999565, 0, 1, 0, 0.99999565, 0, -0.0029685497, 7.3946753, 0, -14.590233)
+
+[node name="Plant23" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1205746062 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.0029685497, 0, -0.99999565, 0, 1, 0, 0.99999565, 0, -0.0029685497, 7.821371, 0, -15.569319)
+
+[node name="Plant24" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=406355075 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.0029685497, 0, -0.99999565, 0, 1, 0, 0.99999565, 0, -0.0029685497, 5.5316563, 0, -14.362514)
+
+[node name="Plant25" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=784205561 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.0029685497, 0, -0.99999565, 0, 1, 0, 0.99999565, 0, -0.0029685497, -5.1555457, 0, -13.472593)
+
+[node name="Plant26" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=801675370 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.0029685497, 0, -0.99999565, 0, 1, 0, 0.99999565, 0, -0.0029685497, -4.6310024, 0, -12.252635)
+
+[node name="Plant27" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1040453872 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.0029685497, 0, -0.99999565, 0, 1, 0, 0.99999565, 0, -0.0029685497, -4.2043066, 0, -13.231721)
+
+[node name="Plant28" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=675420222 instance=ExtResource("11_82xsv")]
+transform = Transform3D(-0.0029685497, 0, -0.99999565, 0, 1, 0, 0.99999565, 0, -0.0029685497, -6.4940214, 0, -12.024916)
+
+[node name="Plant_2" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=563187406 instance=ExtResource("12_ryguw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.417239, 0, -12.468994)
+
+[node name="Plant_3" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=1900132019 instance=ExtResource("12_ryguw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.193409, 0, -13.753235)
+
+[node name="Plant_4" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=579013899 instance=ExtResource("12_ryguw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1840858, 0, -11.378126)
+
+[node name="Plant_5" parent="Environment/PlanetObjects/EarthObjects/Plants" unique_id=2049093220 instance=ExtResource("13_d13ii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.059724, 0, -9.860739)
+
 [node name="MarsObjects" type="Node3D" parent="Environment/PlanetObjects" unique_id=980364545]
 visible = false
 
@@ -477,6 +577,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5200033, 0, -14.9502945)
 transform = Transform3D(0.34620458, 0, -0.93815905, 0, 1, 0, 0.93815905, 0, 0.34620458, 3.9708176, 0, -4.2817144)
 
 [node name="JupiterObjects" type="Node3D" parent="Environment/PlanetObjects" unique_id=2032084877]
+visible = false
 
 [node name="PlanetEnvironments" type="Node3D" parent="Environment" unique_id=1706117861]
 
@@ -607,11 +708,16 @@ mesh = SubResource("CylinderMesh_efxa6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.16973, 0, -33.19049)
 mesh = SubResource("CylinderMesh_w48qg")
 
+[node name="Mountain11" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment/Mountains" unique_id=1384672030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.93294, 0, -32.376877)
+mesh = SubResource("CylinderMesh_4c57u")
+
 [node name="SpaceEarth" type="MeshInstance3D" parent="Environment/PlanetEnvironments/MoonEnvironment" unique_id=959602813]
 transform = Transform3D(-0.57936776, -0.79918647, 0.16010635, -0.53789896, 0.5224849, 0.6615696, -0.61237055, 0.29717106, -0.73259246, 50.454826, 56.40107, -142.48062)
 mesh = SubResource("SphereMesh_0sqbk")
 
 [node name="JupiterEnvironment" type="Node3D" parent="Environment/PlanetEnvironments" unique_id=904355270]
+visible = false
 
 [node name="Goal" type="Node3D" parent="." unique_id=1857142781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
