@@ -4,207 +4,206 @@ import serial
 import json
 import socket
 
-PORTA = "COM4"
+SERIAL_PORT = "COM4"
 BAUD = 115200
 
-MASSA_BOLA = 0.3582
-DT = 0.002  # Intervalo de tempo entre as amostras (2 ms = 0.002s)
-LIMITE_IMPACTO = 40.0  # valor da aceleração que configura um chute de fato
-angulo_vertical_graus = 0
-angulo_horizontal_graus = 0
+BALL_MASS = 0.3582  # [kg]
+DT = 0.002  # [ms] Time interval between samples
+IMPACT_THRESHOLD = 40.0  # [m/s²] Acceleration value that defines an actual kick
+vertical_angle_degrees = 0
+horizontal_angle_degrees = 0
 
-print(f"Tentando conectar na porta {PORTA}...")
+print(f"Trying to connect to port {SERIAL_PORT}...")
 
 try:
-    conexao = serial.Serial(PORTA, BAUD, timeout=1)
-    print("Conexão estabelecida! Aguardando o chute...\n")
+    connection = serial.Serial(SERIAL_PORT, BAUD, timeout=1)
+    print("Connection established! Waiting for the kick...\n")
 
-    dados_x, dados_y, dados_z = [], [], []
-    contador = 1
+    data_x, data_y, data_z = [], [], []
+    counter = 1
 
     while True:
-        if conexao.in_waiting > 0:
-            linha = conexao.readline().decode("utf-8").strip()
+        if connection.in_waiting > 0:
+            line = connection.readline().decode("utf-8").strip()
 
-            if linha:
+            if line:
                 try:
-                    # Separa os dados recebidos no formato "ax,ay,az"
-                    partes = linha.split(",")
-                    if len(partes) == 3:
-                        ax = float(partes[0])
-                        ay = float(partes[1])
-                        az = float(partes[2])
+                    # Splits the received data in the format "ax,ay,az"
+                    parts = line.split(",")
+                    if len(parts) == 3:
+                        ax = float(parts[0])
+                        ay = float(parts[1])
+                        az = float(parts[2])
 
-                        dados_x.append(ax)
-                        dados_y.append(ay)
-                        dados_z.append(az)
+                        data_x.append(ax)
+                        data_y.append(ay)
+                        data_z.append(az)
 
-                        # Quando completar os 200 pontos enviados pelo Arduino:
-                        if len(dados_x) == 200:
-                            print(f"\n--- Chute #{contador} capturado ---")
+                        # When the 200 points sent by the Arduino are complete:
+                        if len(data_x) == 200:
+                            print(f"\n--- Kick #{counter} captured ---")
 
-                            # 1. Calcula a aceleração resultante para cada ponto do vetor
-                            resultantes = [
+                            # 1. Computes the resultant acceleration for each point of the vector
+                            resultants = [
                                 math.sqrt(x**2 + y**2 + z**2)
-                                for x, y, z in zip(dados_x, dados_y, dados_z)
+                                for x, y, z in zip(data_x, data_y, data_z)
                             ]
 
-                            # 2. Isola os índices do contato real (onde a resultante ultrapassa o limiar)
-                            indices_contato = [
+                            # 2. Isolates the indices of the actual contact (where the resultant exceeds the threshold)
+                            contact_indices = [
                                 i
-                                for i, r in enumerate(resultantes)
-                                if r >= LIMITE_IMPACTO
+                                for i, r in enumerate(resultants)
+                                if r >= IMPACT_THRESHOLD
                             ]
 
-                            impulso_contato = 0
-                            tempo_contato_ms = 0
+                            contact_impulse = 0
+                            contact_time_ms = 0
                             ux, uy, uz = 0, 0, 0
                             perc_x, perc_y, perc_z = 0, 0, 0
 
-                            if indices_contato:
-                                # Extrai apenas os valores do período de contato real
-                                ax_contato = [dados_x[i] for i in indices_contato]
-                                ay_contato = [dados_y[i] for i in indices_contato]
-                                az_contato = [dados_z[i] for i in indices_contato]
-                                res_contato = [resultantes[i] for i in indices_contato]
+                            if contact_indices:
+                                # Extracts only the values from the actual contact period
+                                ax_contact = [data_x[i] for i in contact_indices]
+                                ay_contact = [data_y[i] for i in contact_indices]
+                                az_contact = [data_z[i] for i in contact_indices]
+                                res_contact = [resultants[i] for i in contact_indices]
 
-                                # Converte a aceleração do contato em força: F = m * a
-                                forcas_contato = [r * MASSA_BOLA for r in res_contato]
+                                # Converts the contact acceleration into force: F = m * a
+                                contact_forces = [r * BALL_MASS for r in res_contact]
 
-                                # Calcula o Impulso (Área sob a curva) usando a regra dos trapézios
-                                if len(forcas_contato) > 1:
-                                    for i in range(len(forcas_contato) - 1):
-                                        area_trapezio = (
-                                            (forcas_contato[i] + forcas_contato[i + 1])
+                                # Computes the Impulse (area under the curve) using the trapezoidal rule
+                                if len(contact_forces) > 1:
+                                    for i in range(len(contact_forces) - 1):
+                                        trapezoid_area = (
+                                            (contact_forces[i] + contact_forces[i + 1])
                                             / 2.0
                                         ) * DT
-                                        impulso_contato += area_trapezio
+                                        contact_impulse += trapezoid_area
 
-                                # Estima o tempo total de contato em milissegundos
-                                tempo_contato_ms = len(indices_contato) * (DT * 1000)
+                                # Estimates the total contact time in milliseconds
+                                contact_time_ms = len(contact_indices) * (DT * 1000)
 
-                                # Pega o pico de cada eixo estritamente no momento do contato
-                                pico_x = max(ax_contato, key=abs)
-                                pico_y = max(ay_contato, key=abs)
-                                pico_z = max(az_contato, key=abs)
+                                # Takes the peak of each axis strictly during the contact
+                                peak_x = max(ax_contact, key=abs)
+                                peak_y = max(ay_contact, key=abs)
+                                peak_z = max(az_contact, key=abs)
 
-                                # 3. Calcula o Vetor Unitário (Direção espacial pura)
-                                magnitude = math.sqrt(pico_x**2 + pico_y**2 + pico_z**2)
+                                # 3. Computes the Unit Vector (pure spatial direction)
+                                magnitude = math.sqrt(peak_x**2 + peak_y**2 + peak_z**2)
                                 if magnitude > 0:
-                                    ux = pico_x / magnitude
-                                    uy = pico_y / magnitude
-                                    uz = pico_z / magnitude
+                                    ux = peak_x / magnitude
+                                    uy = peak_y / magnitude
+                                    uz = peak_z / magnitude
 
-                                # 4. Calcula a Proporção Percentual de força por eixo
-                                soma_abs = abs(pico_x) + abs(pico_y) + abs(pico_z)
-                                if soma_abs > 0:
-                                    prop_x = abs(pico_x) / soma_abs
-                                    prop_y = abs(pico_y) / soma_abs
-                                    prop_z = abs(pico_z) / soma_abs
+                                # 4. Computes the percentage share of force per axis
+                                abs_sum = abs(peak_x) + abs(peak_y) + abs(peak_z)
+                                if abs_sum > 0:
+                                    ratio_x = abs(peak_x) / abs_sum
+                                    ratio_y = abs(peak_y) / abs_sum
+                                    ratio_z = abs(peak_z) / abs_sum
 
-                                    perc_x = prop_x * 100
-                                    perc_y = prop_y * 100
-                                    perc_z = prop_z * 100
+                                    perc_x = ratio_x * 100
+                                    perc_y = ratio_y * 100
+                                    perc_z = ratio_z * 100
 
-                                # 5. Calcula os ângulos de abertura vertical e horizontal em graus
+                                # 5. Computes the vertical and horizontal opening angles in degrees
 
-                                angulo_vertical_graus = math.degrees(
-                                    math.atan2(pico_y, pico_z)
+                                vertical_angle_degrees = math.degrees(
+                                    math.atan2(peak_y, peak_z)
                                 )
-                                angulo_horizontal_graus = math.degrees(
-                                    math.atan2(pico_x, pico_z)
+                                horizontal_angle_degrees = math.degrees(
+                                    math.atan2(peak_x, peak_z)
                                 )
 
-                            # Exibe os resultados organizados no terminal
-                            print(f"Impulso Real do Contato: {impulso_contato:.3f} N·s")
-                            print(f"Duração do Contato: {tempo_contato_ms:.0f} ms")
+                            # Displays the organized results in the terminal
+                            print(f"Actual Contact Impulse: {contact_impulse:.3f} N·s")
+                            print(f"Contact Duration: {contact_time_ms:.0f} ms")
                             print(
-                                f"Vetor Unitário de Direção: ({ux:.2f}, {uy:.2f}, {uz:.2f})"
+                                f"Direction Unit Vector: ({ux:.2f}, {uy:.2f}, {uz:.2f})"
                             )
-                            print(f"Distribuição de Força por Eixo:")
-                            print(f"  - Eixo X: {perc_x:.1f}%")
-                            print(f"  - Eixo Y: {perc_y:.1f}%")
-                            print(f"  - Eixo Z: {perc_z:.1f}%")
+                            print(f"Force Distribution per Axis:")
+                            print(f"  - X Axis: {perc_x:.1f}%")
+                            print(f"  - Y Axis: {perc_y:.1f}%")
+                            print(f"  - Z Axis: {perc_z:.1f}%")
                             print(
-                                f"Aceleração Máxima (Pico): {max(resultantes):.2f} m/s²"
-                            )
-                            print(
-                                f"Ângulo de abertura vertical em graus: {angulo_vertical_graus:.2f} graus"
+                                f"Maximum Acceleration (Peak): {max(resultants):.2f} m/s²"
                             )
                             print(
-                                f"Ângulo de abertura horizontal em graus: {angulo_horizontal_graus:.2f} graus"
+                                f"Vertical opening angle in degrees: {vertical_angle_degrees:.2f} degrees"
+                            )
+                            print(
+                                f"Horizontal opening angle in degrees: {horizontal_angle_degrees:.2f} degrees"
                             )
 
-                            # 6. Plota o gráfico completo da resultante
+                            # 6. Plots the full graph of the resultant
                             plt.figure(figsize=(10, 5))
                             plt.plot(
-                                resultantes,
+                                resultants,
                                 color="b",
                                 linewidth=1.5,
-                                label="Aceleração Resultante",
+                                label="Resultant Acceleration",
                             )
                             plt.axhline(
-                                y=LIMITE_IMPACTO,
+                                y=IMPACT_THRESHOLD,
                                 color="r",
                                 linestyle="--",
                                 alpha=0.7,
-                                label="Limiar de Impacto",
+                                label="Impact Threshold",
                             )
                             plt.title(
-                                f"Chute #{contador} | Impulso: {impulso_contato:.2f}"
-                                f" N·s | Contato: {tempo_contato_ms:.0f} ms"
+                                f"Kick #{counter} | Impulse: {contact_impulse:.2f}"
+                                f" N·s | Contact: {contact_time_ms:.0f} ms"
                             )
-                            plt.xlabel("Amostras (Tempo)")
-                            plt.ylabel("Aceleração Resultante (m/s²)")
+                            plt.xlabel("Samples (Time)")
+                            plt.ylabel("Resultant Acceleration (m/s²)")
                             plt.grid(True)
                             plt.legend()
                             plt.tight_layout()
 
-                            # 7. Envia dados via udp para o script em Csharp da respresentação gráfica
+                            # 7. Sends data via UDP to the C# script for the graphical representation
 
-                            # Cria o socket UDP
+                            # Creates the UDP socket
 
-                            IP_DESTINO = "127.0.0.1"
-                            PORTA = 4242
+                            DESTINATION_IP = "127.0.0.1"
+                            UDP_PORT = 4242
 
                             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 
-                            def enviar_dados_para_csharp(
-                                impulso, angulo_vertical, angulo_lateral
+                            def send_data_to_csharp(
+                                impulse, vertical_angle, lateral_angle
                             ):
-                                # Estrutura os dados em um dicionário
-                                dados = {
-                                    "impulso": round(impulso, 3),
-                                    "anguloVertical": round(angulo_vertical, 2),
-                                    "anguloLateral": round(angulo_lateral, 2),
+                                data = {
+                                    "impulso": round(impulse, 3),
+                                    "anguloVertical": round(vertical_angle, 2),
+                                    "anguloLateral": round(lateral_angle, 2),
                                 }
 
-                                # Converte o dicionário para string JSON e depois para bytes UTF-8
-                                mensagem = json.dumps(dados).encode("utf-8")
+                                # Converts the dictionary to a JSON string and then to UTF-8 bytes
+                                message = json.dumps(data).encode("utf-8")
 
-                                # Envia o pacote UDP para o C#
-                                sock.sendto(mensagem, (IP_DESTINO, PORTA))
-                                print("Dados enviados via UDP para o C#!")
+                                # Sends the UDP packet to C#
+                                sock.sendto(message, (DESTINATION_IP, UDP_PORT))
+                                print("Data sent via UDP to C#!")
 
-                            enviar_dados_para_csharp(
-                                impulso_contato,
-                                angulo_vertical_graus,
-                                angulo_horizontal_graus,
+                            send_data_to_csharp(
+                                contact_impulse,
+                                vertical_angle_degrees,
+                                horizontal_angle_degrees,
                             )
 
-                            # Reseta as listas e incrementa o contador para o próximo teste
-                            dados_x, dados_y, dados_z = [], [], []
-                            contador += 1
+                            # Resets the lists and increments the counter for the next test
+                            data_x, data_y, data_z = [], [], []
+                            counter += 1
 
                             # plt.show()
                             # plt.close()
-                            print("Aguardando o próximo chute...")
+                            print("Waiting for the next kick...")
 
                 except ValueError:
                     pass
 
 except KeyboardInterrupt:
-    conexao.close()
-    print("\nPrograma encerrado pelo usuário.")
+    connection.close()
+    print("\nProgram terminated by the user.")
 except Exception as e:
-    print(f"\nOcorreu um erro: {e}")
+    print(f"\nAn error occurred: {e}")
