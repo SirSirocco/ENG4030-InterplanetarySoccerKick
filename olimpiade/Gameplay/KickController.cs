@@ -49,13 +49,13 @@ public class KickController
 		if (settings.BallMass <= 0f)
 			throw new System.InvalidOperationException("BallMass deve ser maior que zero.");
 
-		// Converte impulso em velocidade inicial
+		// Converts impulse into initial velocity
 		speed = data.Impulse / settings.BallMass;
 
 		float verticalRad = Mathf.DegToRad(data.VerticalAngle);
 		float lateralRad = Mathf.DegToRad(data.LateralAngle);
 
-		// Converte os ângulos em direção 3D
+		// Converts the angles into a 3D direction
 		float x = Mathf.Sin(lateralRad) * Mathf.Cos(verticalRad);
 		float y = Mathf.Sin(verticalRad);
 		float z = -Mathf.Cos(lateralRad) * Mathf.Cos(verticalRad);

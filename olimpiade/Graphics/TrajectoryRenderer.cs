@@ -31,7 +31,7 @@ public partial class TrajectoryRenderer
 
 	public void AddPoint(Vector3 position, float deltaTime)
 	{
-		// O tempo avança mesmo quando não guardamos a posição.
+		// Time advances even when we do not store the position.
 		elapsedTime += deltaTime;
 
 		if (trajectoryPoints.Count > 0)
@@ -44,7 +44,7 @@ public partial class TrajectoryRenderer
 
 		trajectoryPoints.Add(position);
 
-		// O primeiro ponto representa o instante inicial.
+		// The first point represents the initial instant.
 		timeStamps.Add(
 			trajectoryPoints.Count == 1 ? 0f : elapsedTime
 		);

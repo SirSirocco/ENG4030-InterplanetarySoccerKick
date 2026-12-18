@@ -59,8 +59,8 @@ public partial class JupiterClouds : Node3D
 
 	private void UpdateCameraTransform()
 	{
-		// Mantém a atmosfera alinhada à câmera fixa.
-		// A visibilidade continua herdada de JupiterEnvironment.
+		// Keeps the atmosphere aligned with the fixed camera.
+		// Visibility is still inherited from JupiterEnvironment.
 		_cloudRoot.GlobalTransform = _camera.GlobalTransform;
 	}
 
@@ -236,7 +236,7 @@ public partial class JupiterClouds : Node3D
 
 		_cloudRoot.AddChild(spot);
 
-		// Pequena camada interna para dar profundidade à mancha.
+		// Small inner layer to give depth to the spot.
 		var innerSpot = new MeshInstance3D
 		{
 			Name = "GreatRedSpotCenter",

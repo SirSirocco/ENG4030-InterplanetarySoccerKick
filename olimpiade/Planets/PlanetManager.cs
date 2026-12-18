@@ -52,14 +52,14 @@ public partial class PlanetManager : Node
 	{
 		PlanetPreset preset = PlanetPreset.Get(type);
 		
-		// Primeiro, troca os grupos visuais.
+		// First, switches the visual groups.
 		ApplyPlanetVisibility(type);
 		
 		ApplyGroundColor(preset.GroundColor);
 		ApplyMountainColor(type, preset.MountainColor);
 		ApplySkyColors(preset);
 
-		// Atualiza o slider e, consequentemente, a física.
+		// Updates the slider and, consequently, the physics.
 		_gravityController.SetGravityFromPreset(preset.Gravity);
 		
 		_airResistanceController.SetIntensityFromPreset(preset.AirResistance);
@@ -73,14 +73,14 @@ public partial class PlanetManager : Node
 	
 	private void ApplyPlanetVisibility(PlanetType type)
 	{
-		// Esconde todos os grupos de objetos.
+		// Hides all object groups.
 		foreach (Node child in _planetObjects.GetChildren())
 		{
 			if (child is Node3D node)
 				node.Visible = false;
 		}
 
-		// Esconde todos os ambientes.
+		// Hides all environments.
 		foreach (Node child in _planetEnvironments.GetChildren())
 		{
 			if (child is Node3D node)
@@ -105,7 +105,7 @@ public partial class PlanetManager : Node
 			_ => ""
 		};
 
-		// Ativa os objetos, se existirem.
+		// Enables the objects, if they exist.
 		if (objectName != "")
 		{
 			Node3D objects = _planetObjects.GetNodeOrNull<Node3D>(objectName);
@@ -116,7 +116,7 @@ public partial class PlanetManager : Node
 				GD.PushWarning($"Grupo de objetos não encontrado: {objectName}");
 		}
 
-		// Ativa o ambiente, se existir.
+		// Enables the environment, if it exists.
 		if (environmentName != "")
 		{
 			Node3D environment = _planetEnvironments.GetNodeOrNull<Node3D>(environmentName);

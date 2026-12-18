@@ -215,7 +215,7 @@ public partial class StarSystem : Node3D
 	{
 		float sunDistance = 65.0f;
 
-		// Calcula o enquadramento real da câmera nessa distância.
+		// Computes the camera's actual framing at that distance.
 		float halfHeight = sunDistance *
 			Mathf.Tan(Mathf.DegToRad(_camera.Fov * 0.5f));
 
@@ -224,7 +224,7 @@ public partial class StarSystem : Node3D
 		float halfWidth = halfHeight *
 			viewport.X / Mathf.Max(viewport.Y, 1.0f);
 
-		// Posição relativa à tela.
+		// Position relative to the screen.
 		Vector3 sunPosition = new Vector3(
 			EarthSunScreenPosition.X * halfWidth,
 			EarthSunScreenPosition.Y * halfHeight,
