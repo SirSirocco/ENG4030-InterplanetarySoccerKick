@@ -33,19 +33,19 @@ public partial class BallKick : MeshInstance3D
 	
 	private PythonDataReceiver pythonReceiver;
 	
-	// Modifica a gravidade, seguindo o slider(padrão: 9.8)
+	// Modifies the gravity, following the slider (default: 9.8)
 	public void SetGravity(float gravity)
 	{
 		physicsSettings.Gravity = gravity;
 	}
 	
-	// Habilita/Desabilita resistência do ar(protótipo)
+	// Enables/Disables air resistance (prototype)
 	public void SetAirResistanceEnabled(bool enabled)
 	{
 		physicsSettings.AirResistanceEnabled = enabled;
 	}
 	
-	// Modifica a resistência do ar, seguindo o slider(padrão: 1.0)
+	// Modifies the air resistance, following the slider (default: 1.0)
 	public void SetAirResistanceIntensity(float intensity)
 	{
 		physicsSettings.AirResistanceIntensity = intensity;
@@ -131,7 +131,7 @@ public partial class BallKick : MeshInstance3D
 		if (e is not InputEventKey key)
 			return;
 
-		// ESPAÇO: carregar e chutar
+		// SPACE: charge and kick
 		if (key.Keycode == Key.Space)
 		{
 			if (key.Pressed && !key.Echo &&
@@ -148,14 +148,14 @@ public partial class BallKick : MeshInstance3D
 			}
 		}
 
-		// R: reiniciar
+		// R: restart
 		if (key.Keycode == Key.R &&
 			key.Pressed && !key.Echo)
 		{
 			ResetBall();
 		}
 		
-		// T: iniciar chute teste
+		// T: start test kick
 		if (key.Keycode == Key.T &&
 			key.Pressed && !key.Echo &&
 			!isMoving && !isCharging)
@@ -178,23 +178,23 @@ public partial class BallKick : MeshInstance3D
 
 		float dt = (float)delta;
 
-		// Aplicar gravidade
+		// Apply gravity
 		ballPhysics.ApplyGravity(ref velocity, dt);
 		
-		// Aplicar resistência do ar(caso habilitado)
+		// Apply air resistance (if enabled)
 		airResistanceModel.ApplyResistance(ref velocity, dt);
 
-		// Atualizar posição
+		// Update position
 		GlobalPosition = ballPhysics.CalculateNewPosition(
 			GlobalPosition,
 			velocity,
 			dt
 		);
 		
-		// Adicionar ponto para trajetória desenhada
+		// Add point to the drawn trajectory
 		trajectoryRenderer.AddPoint(GlobalPosition, dt);
 
-		// Verificar colisão com as traves
+		// Check collision with the goalposts
 		Vector3 ballPosition = GlobalPosition;
 
 		collisionHandler.CheckGoalCollision(
@@ -205,7 +205,7 @@ public partial class BallKick : MeshInstance3D
 		GlobalPosition = ballPosition;
 		ApplyRollingRotation(dt);
 
-		// Verificar chão
+		// Check ground
 		ballPosition = GlobalPosition;
 
 		bool shouldStop = groundCollisionHandler.HandleGroundCollision(
@@ -294,7 +294,7 @@ public partial class BallKick : MeshInstance3D
 
 
 
-	// Reiniciar bola
+	// Restart ball
 	private void ResetBall()
 	{
 		GlobalPosition = startPosition;
@@ -320,7 +320,7 @@ public partial class BallKick : MeshInstance3D
 	
 	private void ApplyRollingRotation(float delta)
 	{
-		// Considera somente o movimento horizontal.
+		// Considers only the horizontal movement.
 		Vector3 horizontalVelocity = new Vector3(
 			velocity.X,
 			0,
@@ -332,14 +332,14 @@ public partial class BallKick : MeshInstance3D
 		if (speed < 0.01f || ballRadius <= 0)
 			return;
 
-		// Eixo perpendicular à direção do movimento.
+		// Axis perpendicular to the movement direction.
 		Vector3 rotationAxis =
 			Vector3.Up.Cross(horizontalVelocity).Normalized();
 
-		// Distância percorrida / raio = ângulo de rotação.
+		// Distance traveled / radius = rotation angle.
 		float rotationAngle = (speed / ballRadius) * delta;
 
-		// Aplica a rotação no espaço global.
+		// Applies the rotation in global space.
 		GlobalBasis = new Basis(rotationAxis, rotationAngle) * GlobalBasis;
 	}
 

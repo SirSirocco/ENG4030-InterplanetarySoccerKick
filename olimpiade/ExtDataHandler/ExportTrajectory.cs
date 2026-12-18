@@ -104,19 +104,19 @@ public partial class ExportTrajectory : Node
 		float maxRadius = L1 + L2;
 		float minRadius = L1 - L2;
 
-		// Ponto já está dentro da região alcançável
+		// Point is already inside the reachable region
 		if (radius >= minRadius && radius <= maxRadius)
 			return point;
 
-		// Ponto ultrapassa o alcance máximo
+		// Point exceeds the maximum range
 		if (radius > maxRadius)
 			return point.Normalized() * maxRadius;
 
-		// Ponto está próximo demais da origem
+		// Point is too close to the origin
 		if (radius > 0.000001f)
 			return point.Normalized() * minRadius;
 
-		// Caso especial: ponto exatamente na origem
+		// Special case: point exactly at the origin
 		return new Vector2(minRadius, 0);
 	}
 	
@@ -136,7 +136,7 @@ public partial class ExportTrajectory : Node
 			return;
 		}
 
-		// 1. Encontrar o maior raio da trajetória original
+		// 1. Find the largest radius of the original trajectory
 		float maxTrajectoryRadius = 0f;
 
 		foreach (float[] point in Data2D)
@@ -158,12 +158,12 @@ public partial class ExportTrajectory : Node
 			return;
 		}
 
-		// 2. Calcular o fator de escala
+		// 2. Compute the scale factor
 		float a = (L1 + L2) / maxTrajectoryRadius;
 
 		GD.Print("Fator de escala a: ", a);
 
-		// 3. Aplicar f e depois g em cada ponto
+		// 3. Apply f and then g to each point
 		foreach (float[] point in Data2D)
 		{
 			Vector2 originalPoint = new Vector2(
@@ -175,7 +175,7 @@ public partial class ExportTrajectory : Node
 
 			transformedPoint = TransformG(transformedPoint);
 
-			// Guardar X transformado, Y transformado e tempo original
+			// Store transformed X, transformed Y and original time
 			TransformedData.Add(new float[]
 			{
 				transformedPoint.X,
@@ -200,7 +200,7 @@ public partial class ExportTrajectory : Node
 			float xCm = TransformedData[i][0] * 100f;
 			float yCm = TransformedData[i][1] * 100f;
 
-			// Intervalo entre este ponto e o próximo.
+			// Interval between this point and the next one.
 			float intervalSeconds = 0f;
 
 			if (i < TransformedData.Count - 1)

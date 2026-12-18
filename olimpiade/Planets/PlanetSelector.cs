@@ -18,12 +18,12 @@ public partial class PlanetSelector : Control
 		_planetManager =
 			GetNode<PlanetManager>(PlanetManagerPath);
 			
-		// Evita que o dropdown capture o foco do teclado.
+		// Prevents the dropdown from capturing keyboard focus.
 		_planetDropdown.FocusMode = Control.FocusModeEnum.None;
 
 		_planetDropdown.ItemSelected += OnPlanetSelected;
 
-		// Começa com a Terra selecionada
+		// Starts with Earth selected
 		_planetDropdown.Select(0);
 	}
 
@@ -36,7 +36,7 @@ public partial class PlanetSelector : Control
 
 		_planetManager.ApplyPreset(selectedPlanet);
 
-		// Libera o foco da interface após a seleção
+		// Releases the UI focus after the selection
 		_planetDropdown.ReleaseFocus();
 		GetViewport().GuiReleaseFocus();
 	}

@@ -31,7 +31,7 @@ public partial class GravitySliderController : PanelContainer
 			$"Gravidade: {value:F2} m/s²";
 	}
 	
-	// Chamado pelo PlanetManager quando um preset é selecionado.
+	// Called by PlanetManager when a preset is selected.
 	public void SetGravityFromPreset(float gravity)
 	{
 		gravitySlider.Value = gravity;

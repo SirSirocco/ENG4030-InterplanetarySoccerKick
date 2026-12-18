@@ -32,7 +32,7 @@ public partial class EarthClouds : Node3D
 
 		_camera.AddChild(_cloudRoot);
 
-		// Sombras suaves, posicionadas atrás e abaixo.
+		// Soft shadows, positioned behind and below.
 		GenerateCloudLayer(
 			"CloudShadows",
 			new Color("#D9D1D8"),
@@ -42,7 +42,7 @@ public partial class EarthClouds : Node3D
 			-0.8f
 		);
 
-		// Camada principal: branco quente.
+		// Main layer: warm white.
 		GenerateCloudLayer(
 			"CloudMain",
 			new Color("#F5F1EB"),
@@ -52,7 +52,7 @@ public partial class EarthClouds : Node3D
 			0.0f
 		);
 
-		// Partes superiores iluminadas pelo pôr do sol.
+		// Upper parts lit by the sunset.
 		GenerateCloudLayer(
 			"CloudHighlights",
 			new Color("#FFF8EA"),
